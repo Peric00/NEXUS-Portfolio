@@ -1,0 +1,4289 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #080b12;
+    --white: #f8f9ff;
+    --muted: #a2afc3;
+    --blue: #72b8ff;
+    --cyan: #70e5df;
+    --orange: #ffb17a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html, body, #app {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+    button:focus-visible,
+    a:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 4px;
+    }
+
+/* BAKGRUND */
+
+.nexus-app {
+    position: relative;
+    min-height: 100vh;
+    isolation: isolate;
+    overflow: clip;
+    background: radial-gradient(ellipse at 70% 4%, #244b6545, transparent 38%), radial-gradient(ellipse at 8% 47%, #12536b2b, transparent 45%), radial-gradient(ellipse at 88% 80%, #793f352c, transparent 43%), linear-gradient(155deg, #101724, #090e18 43%, #0b101a 80%, #14121b);
+}
+
+    .nexus-app::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: .18;
+        background-image: radial-gradient(#ffffff25 .65px, transparent .65px);
+        background-size: 24px 24px;
+        mask-image: linear-gradient(to bottom, transparent, black 25%, black 80%, transparent);
+        pointer-events: none;
+    }
+
+.ambient {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(110px);
+    z-index: -1;
+    animation: ambient-drift 16s ease-in-out infinite alternate;
+}
+
+.ambient-blue {
+    width: 650px;
+    height: 650px;
+    top: -370px;
+    right: -140px;
+    background: #3167a04a;
+}
+
+.ambient-orange {
+    width: 570px;
+    height: 570px;
+    top: 800px;
+    right: -350px;
+    background: #b6634940;
+    animation-delay: -7s;
+}
+
+.ambient-cyan {
+    width: 500px;
+    height: 500px;
+    top: 420px;
+    left: -340px;
+    background: #146f7b3b;
+    animation-delay: -4s;
+}
+
+.nexus-texture {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(120deg, transparent 20%, #ffffff04 50%, transparent 80%);
+}
+
+.nexus-main {
+    padding: 0 30px 155px;
+}
+
+.home {
+    width: min(100%, 1240px);
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.home-header {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nexus-identity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.identity-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #294c69, #142535);
+    border: 1px solid #8bd6ff59;
+    color: #bdeeff;
+    font: 800 27px 'Outfit', sans-serif;
+    box-shadow: 0 0 35px #398de126, inset 0 1px #ffffff20;
+}
+
+.identity-name {
+    font: 800 22px 'Outfit', sans-serif;
+    letter-spacing: 3px;
+}
+
+.header-decoration {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+    .header-decoration span {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #7399b7;
+        opacity: .5;
+    }
+
+        .header-decoration span:nth-child(2) {
+            background: #79e7dc;
+            opacity: .9;
+            box-shadow: 0 0 12px #79e7dc;
+        }
+
+/* INTRO */
+
+.intro {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 285px;
+    padding: 18px 0 42px;
+}
+
+.intro-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #8abbd2;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.1px;
+}
+
+.tag-line {
+    width: 25px;
+    height: 2px;
+    background: linear-gradient(90deg, #66e1e0, #74a9ff);
+    border-radius: 4px;
+    box-shadow: 0 0 15px #4ecad78a;
+}
+
+.intro h1 {
+    margin: 20px 0 0;
+    font: 800 clamp(49px, 6.4vw, 88px)/1.02 'Outfit', sans-serif;
+    letter-spacing: -3.5px;
+}
+
+    .intro h1 span {
+        background: linear-gradient(100deg, #80e2e4, #87b6ff 45%, #ffc08f);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+.intro-art {
+    position: absolute;
+    top: -35px;
+    right: 3%;
+    width: 340px;
+    height: 340px;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.art-orbit {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.orbit-outer {
+    width: 310px;
+    height: 310px;
+    border: 1px dashed #8cd4ec36;
+    animation: spin 80s linear infinite;
+}
+
+.orbit-mid {
+    width: 245px;
+    height: 245px;
+    border: 1px solid #7acaff42;
+    box-shadow: 0 0 50px #4aa5dc0c;
+}
+
+.orbit-inner {
+    width: 165px;
+    height: 165px;
+    border: 1px solid #9bece66b;
+    box-shadow: inset 0 0 45px #3cb5d31c;
+}
+
+.art-center {
+    width: 115px;
+    height: 115px;
+    display: grid;
+    place-items: center;
+    border-radius: 36px;
+    transform: rotate(-12deg);
+    background: linear-gradient(145deg, #377c9c60, #172a4860);
+    border: 1px solid #a1ecf58c;
+    box-shadow: 0 0 70px #2c9acb48, inset 0 0 30px #71cddd26;
+    font: 800 79px 'Outfit', sans-serif;
+    color: #c4f7ff;
+    text-shadow: 0 0 25px #4dc8e9;
+}
+
+.art-flare {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: #49b8cf20;
+    filter: blur(65px);
+    z-index: -1;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+    .section-heading h2 {
+        margin: 8px 0 0;
+        font: 750 clamp(29px, 3vw, 38px) 'Outfit', sans-serif;
+        letter-spacing: -1px;
+    }
+
+        .section-heading h2 span {
+            color: var(--cyan);
+        }
+
+.section-count {
+    font: 700 14px 'Outfit', sans-serif;
+    letter-spacing: 2px;
+    color: #91a9c0;
+}
+
+/* GAMING MODE */
+
+.mode-panel {
+    position: relative;
+    min-height: 405px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 38px;
+    background: radial-gradient(ellipse at 82% 50%, #396aa34a, transparent 52%), radial-gradient(ellipse at 90% 100%, #ce765032, transparent 50%), linear-gradient(125deg, #182a40, #0c1729 48%, #1b273c);
+    border: 1px solid #8cbcf43d;
+    box-shadow: 0 35px 90px #00000045, inset 0 1px #ffffff13, 0 0 70px #326aa017;
+    transition: box-shadow .3s;
+}
+
+    .mode-panel:hover {
+        box-shadow: 0 40px 100px #00000065, inset 0 1px #ffffff1c, 0 0 90px #326aa02a;
+    }
+
+    .mode-panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(125deg, #ffffff0a, transparent 40%, #ffb78b08);
+    }
+
+.mode-light {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(65px);
+    pointer-events: none;
+}
+
+.mode-light-blue {
+    width: 400px;
+    height: 400px;
+    top: -170px;
+    right: 8%;
+    background: #388bdc45;
+}
+
+.mode-light-orange {
+    width: 330px;
+    height: 330px;
+    bottom: -220px;
+    right: -50px;
+    background: #ff965044;
+}
+
+.mode-lines {
+    position: absolute;
+    inset: 0;
+    opacity: .22;
+    background: repeating-linear-gradient( 115deg, transparent 0, transparent 75px, #c3e7ff10 76px, transparent 77px );
+    mask-image: linear-gradient(90deg, transparent 35%, black);
+}
+
+.mode-content {
+    position: relative;
+    z-index: 3;
+    min-height: 405px;
+    padding: 35px 43px;
+    display: flex;
+    flex-direction: column;
+}
+
+.mode-topline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mode-index {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #9fcbe9;
+}
+
+.mode-symbol {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    color: #a9e4ff;
+    background: #75c4ff17;
+    border: 1px solid #8acfff3b;
+}
+
+    .mode-symbol svg {
+        width: 23px;
+        height: 23px;
+    }
+
+.mode-bottom {
+    margin-top: auto;
+    max-width: 480px;
+}
+
+.mode-eyebrow {
+    color: #8bdde6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.mode-bottom h3 {
+    margin: 10px 0 12px;
+    font: 800 clamp(44px, 5vw, 68px)/1.04 'Outfit', sans-serif;
+    letter-spacing: -2.5px;
+}
+
+    .mode-bottom h3 em {
+        font-style: normal;
+        background: linear-gradient(90deg, #7fd6f8, #9daeff, #ffbc93);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+.mode-bottom p {
+    max-width: 330px;
+    margin: 0 0 24px;
+    color: #b9cce0;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.mode-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 55px;
+    padding: 0 20px 0 23px;
+    border: 1px solid #e3faffb8;
+    border-radius: 18px;
+    background: linear-gradient(110deg, #b1ecff, #8ebeff 65%, #c4b6ff);
+    color: #0d2338;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 12px 40px #439cf742, inset 0 1px #ffffff8a;
+    transition: transform .2s, box-shadow .2s;
+}
+
+    .mode-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 50px #439cf770;
+    }
+
+.button-icon {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.mode-visual {
+    position: absolute;
+    top: 50%;
+    right: 7%;
+    width: 340px;
+    height: 340px;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.visual-track {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid #93d8ff35;
+}
+
+.track-one {
+    width: 320px;
+    height: 320px;
+    border-style: dashed;
+    animation: spin 80s linear infinite;
+}
+
+.track-two {
+    width: 245px;
+    height: 245px;
+    border-color: #8ed6ff67;
+    box-shadow: 0 0 45px #62baff1a;
+}
+
+.track-three {
+    width: 170px;
+    height: 170px;
+    border-color: #ffba8a7a;
+    box-shadow: 0 0 40px #ff98662a;
+}
+
+.visual-energy {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: conic-gradient(#5cbaff44, #6b8cff22, #ff9f7040, #5cbaff44);
+    filter: blur(35px);
+    animation: spin 20s linear infinite;
+}
+
+.visual-controller {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    display: grid;
+    place-items: center;
+    border-radius: 44px;
+    transform: rotate(-12deg);
+    background: linear-gradient(145deg, #477ca875, #1a294b9c);
+    border: 1px solid #9fe4ff9c;
+    box-shadow: 0 0 65px #5cbaff46, inset 0 0 25px #a8e4ff1c;
+}
+
+    .visual-controller svg {
+        width: 75px;
+        height: 75px;
+        color: #c7efff;
+        transform: rotate(12deg);
+        filter: drop-shadow(0 0 13px #7acbff);
+    }
+
+/* DEVICES */
+
+.devices-section {
+    margin-top: 55px;
+    scroll-margin-top: 28px;
+}
+
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.device-panel {
+    position: relative;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    padding: 27px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 33px;
+    transition: transform .3s, box-shadow .3s;
+}
+
+    .device-panel:hover {
+        transform: translateY(-5px);
+    }
+
+.playstation-panel {
+    background: radial-gradient(ellipse at 75% 40%, #3d7bba32, transparent 65%), linear-gradient(145deg, #1b2b40, #0d1829 65%, #17283d);
+    border: 1px solid #9acaff32;
+    box-shadow: 0 25px 65px #0000002e, inset 0 1px #ffffff12;
+}
+
+.lighting-panel {
+    background: radial-gradient(ellipse at 75% 40%, #d9815c3b, transparent 65%), radial-gradient(ellipse at 95% 100%, #a9577430, transparent 60%), linear-gradient(145deg, #34252c, #1c1c2a 65%, #302329);
+    border: 1px solid #ffc29a32;
+    box-shadow: 0 25px 65px #0000002e, inset 0 1px #ffffff12;
+}
+
+.device-shine {
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: #80c8ff12;
+    filter: blur(55px);
+}
+
+.lighting-panel .device-shine {
+    background: #ffb07d20;
+}
+
+.device-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.device-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff26;
+    color: #a9dcff;
+    backdrop-filter: blur(12px);
+}
+
+.lighting-panel .device-icon {
+    color: #ffd2a8;
+}
+
+.device-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.connection-state {
+    padding: 8px 12px;
+    border-radius: 30px;
+    color: #b9bdca;
+    background: #ffffff0a;
+    border: 1px solid #ffffff17;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.device-illustration {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 58%;
+    height: 195px;
+    pointer-events: none;
+}
+
+.ps-glow {
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: #3c9aff4a;
+    filter: blur(65px);
+}
+
+.ps-wave {
+    position: absolute;
+    border: 1px solid #8fd1ff59;
+    border-radius: 50%;
+    transform: rotate(-20deg);
+}
+
+.ps-wave-one {
+    width: 180px;
+    height: 95px;
+    top: 45px;
+    right: 15px;
+    box-shadow: 0 0 25px #56b4ff26;
+}
+
+.ps-wave-two {
+    width: 130px;
+    height: 65px;
+    top: 60px;
+    right: 40px;
+}
+
+.ps-mark {
+    position: absolute;
+    top: 73px;
+    right: 74px;
+    font: 800 28px 'Outfit', sans-serif;
+    color: #c0eaff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 30px #70baff;
+}
+
+.light-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(24px);
+    animation: light-pulse 7s ease-in-out infinite alternate;
+}
+
+.light-blob-one {
+    width: 150px;
+    height: 110px;
+    top: 30px;
+    right: 30px;
+    background: #ff9d7777;
+}
+
+.light-blob-two {
+    width: 100px;
+    height: 100px;
+    top: 60px;
+    right: 115px;
+    background: #b685ff77;
+    animation-delay: -3s;
+}
+
+.light-blob-three {
+    width: 90px;
+    height: 90px;
+    top: 95px;
+    right: 5px;
+    background: #ffcd8677;
+    animation-delay: -5s;
+}
+
+.light-streak {
+    position: absolute;
+    top: 85px;
+    right: 15px;
+    width: 190px;
+    height: 70px;
+    border-radius: 50%;
+    border-top: 3px solid #ffc5a4;
+    transform: rotate(-25deg);
+    filter: drop-shadow(0 0 12px #ff9b80);
+}
+
+.device-information {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+}
+
+.device-label {
+    color: #9bcaf0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.lighting-panel .device-label {
+    color: #ffc19b;
+}
+
+.device-information h3 {
+    margin: 8px 0;
+    font: 700 27px 'Outfit', sans-serif;
+    letter-spacing: -.6px;
+}
+
+.device-information p {
+    margin: 0;
+    color: #aebdd0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.device-open {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    padding: 16px 0 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid #ffffff18;
+    color: #c4e5ff;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: left;
+}
+
+.lighting-panel .device-open {
+    color: #ffd0ad;
+}
+
+.open-arrow {
+    font-size: 23px;
+    transition: transform .2s;
+}
+
+.device-open:hover .open-arrow {
+    transform: translate(4px, -4px);
+}
+
+/* BOTTOM NAV */
+
+.nexus-dock {
+    position: fixed;
+    z-index: 100;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    border-radius: 27px;
+    background: #172332d9;
+    border: 1px solid #b6d9ff30;
+    box-shadow: 0 20px 65px #00000080, 0 0 55px #5d9ce51a, inset 0 1px #ffffff1a;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 92px;
+    min-height: 61px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    color: #a8b8cc;
+    background: transparent;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    transition: background .2s, color .2s, transform .2s;
+}
+
+    .dock-item svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .dock-item:hover {
+        color: #fff;
+        background: #ffffff12;
+        transform: translateY(-2px);
+    }
+
+    .dock-item.active {
+        color: #eaf8ff;
+        background: linear-gradient(145deg, #518ec54a, #47658b24);
+        box-shadow: inset 0 0 0 1px #b6e4ff30, 0 0 24px #64b9ff15;
+    }
+
+        .dock-item.active svg {
+            color: #8ee2ff;
+        }
+
+/* MODALS */
+
+.nexus-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #030710c9;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.nexus-dialog {
+    position: relative;
+    width: min(100%, 480px);
+    max-height: min(90vh, 750px);
+    overflow-y: auto;
+    padding: 34px;
+    border-radius: 32px;
+    background: radial-gradient(ellipse at 100% 0%, #3279a83b, transparent 55%), linear-gradient(145deg, #1c2b3c, #101722);
+    border: 1px solid #a9d7ff38;
+    box-shadow: 0 35px 110px #000a, inset 0 1px #ffffff15;
+}
+
+    .nexus-dialog h2 {
+        margin: 12px 0;
+        font: 750 34px 'Outfit', sans-serif;
+        letter-spacing: -1px;
+    }
+
+    .nexus-dialog p {
+        margin: 0;
+        color: #b5c5d7;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+.dialog-close {
+    position: absolute;
+    top: 17px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffffff12;
+    border: 1px solid #ffffff1e;
+    color: #fff;
+    font-size: 25px;
+}
+
+.dialog-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 25px;
+    padding: 17px;
+    border-radius: 20px;
+    background: #83bfff0d;
+    border: 1px solid #a3d7ff1d;
+}
+
+.dialog-info-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 15px;
+    color: #bcefff;
+    background: #71bfff1b;
+    font: 800 24px 'Outfit', sans-serif;
+}
+
+.dialog-info div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dialog-info strong {
+    font-size: 13px;
+}
+
+.dialog-info small {
+    color: #9db2c7;
+    font-size: 11px;
+}
+
+/* DEVICE CONTROLS */
+
+.control-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 35px 20px;
+    border-radius: 24px;
+    background: #ffffff08;
+    border: 1px solid #ffffff16;
+    text-align: center;
+}
+
+.control-placeholder-icon {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: #64aaff19;
+    border: 1px solid #80c5ff35;
+    color: #9ddfff;
+    font-size: 40px;
+    box-shadow: 0 0 45px #318aff25;
+}
+
+.control-placeholder strong {
+    font-size: 15px;
+}
+
+.control-placeholder small {
+    color: #9eb2c7;
+    font-size: 12px;
+}
+
+.light-preview {
+    position: relative;
+    height: 150px;
+    margin: 25px 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 24px;
+    background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--preview-color), transparent 72%), transparent 70%), #101522;
+    border: 1px solid #ffffff17;
+}
+
+.preview-orb {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--preview-color);
+    filter: blur(35px);
+    opacity: .9;
+    box-shadow: 0 0 70px 20px var(--preview-color);
+}
+
+.control-title {
+    display: flex;
+    justify-content: space-between;
+    color: #e2ebf7;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 17px;
+}
+
+.color-choice {
+    width: 37px;
+    height: 37px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    transition: transform .2s, box-shadow .2s;
+}
+
+    .color-choice:hover {
+        transform: scale(1.1);
+    }
+
+    .color-choice.selected {
+        box-shadow: 0 0 0 2px #d7efff, 0 0 25px #ffffff33;
+    }
+
+.brightness-title {
+    margin-top: 32px;
+}
+
+.brightness-slider {
+    width: 100%;
+    margin: 18px 0 10px;
+    accent-color: #83c9ff;
+    cursor: pointer;
+}
+
+.preview-note {
+    margin-top: 16px;
+    padding: 13px 15px;
+    border-radius: 15px;
+    background: #ffffff08;
+    color: #aabbd0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* TOAST */
+
+.nexus-toast {
+    position: fixed;
+    z-index: 150;
+    bottom: 118px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    max-width: calc(100% - 30px);
+    padding: 16px 17px;
+    border-radius: 20px;
+    background: #203247f5;
+    border: 1px solid #a4d8ff38;
+    box-shadow: 0 20px 65px #0009;
+    color: #edf8ff;
+    font-size: 12px;
+    line-height: 1.5;
+    backdrop-filter: blur(20px);
+}
+
+.toast-dot {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #82e3dd;
+    box-shadow: 0 0 15px #82e3dd;
+}
+
+.nexus-toast button {
+    border: none;
+    background: none;
+    color: #b4c8db;
+    font-size: 23px;
+    padding: 0 3px;
+}
+
+/* BLAZOR LOADING / ERROR */
+
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 13px 20px;
+    background: #42232b;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+}
+
+    #blazor-error-ui a {
+        color: #a6e6ff;
+        margin-left: 10px;
+    }
+
+.loading-progress {
+    display: block;
+    width: 95px;
+    height: 95px;
+    margin: 35vh auto 0;
+}
+
+    .loading-progress circle {
+        fill: none;
+        stroke: #203449;
+        stroke-width: 8%;
+        transform-origin: center;
+        transform: rotate(-90deg);
+    }
+
+        .loading-progress circle:last-child {
+            stroke: #7adce8;
+            stroke-dasharray: 180%;
+            stroke-dashoffset: 0;
+            animation: loading-spin 1.8s linear infinite;
+        }
+
+.loading-progress-text {
+    margin-top: 18px;
+    text-align: center;
+    color: #9dc8dc;
+}
+
+    .loading-progress-text::after {
+        content: "Startar NEXUS...";
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+/* ANIMATIONS */
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ambient-drift {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(35px, -25px);
+    }
+}
+
+@keyframes light-pulse {
+    from {
+        transform: scale(.85);
+        opacity: .65;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes loading-spin {
+    to {
+        transform: rotate(270deg);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .intro-art {
+        right: -55px;
+        opacity: .48;
+    }
+
+    .mode-visual {
+        right: -75px;
+        opacity: .65;
+    }
+
+    .mode-content {
+        padding: 32px;
+    }
+
+    .device-illustration {
+        opacity: .7;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .nexus-main {
+        padding: 0 17px 140px;
+    }
+
+    .home-header {
+        height: 88px;
+    }
+
+    .identity-icon {
+        width: 41px;
+        height: 41px;
+        border-radius: 14px;
+        font-size: 24px;
+    }
+
+    .identity-name {
+        font-size: 19px;
+    }
+
+    .intro {
+        min-height: 245px;
+        padding: 20px 0 40px;
+    }
+
+        .intro h1 {
+            font-size: clamp(43px, 9.4vw, 65px);
+            letter-spacing: -2.2px;
+        }
+
+    .intro-art {
+        width: 220px;
+        height: 220px;
+        right: -110px;
+        top: 0;
+        opacity: .25;
+    }
+
+    .orbit-outer {
+        width: 210px;
+        height: 210px;
+    }
+
+    .orbit-mid {
+        width: 160px;
+        height: 160px;
+    }
+
+    .orbit-inner {
+        width: 115px;
+        height: 115px;
+    }
+
+    .art-center {
+        width: 80px;
+        height: 80px;
+        border-radius: 25px;
+        font-size: 55px;
+    }
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+
+    .mode-panel {
+        min-height: 390px;
+        border-radius: 29px;
+    }
+
+    .mode-content {
+        min-height: 390px;
+        padding: 25px;
+    }
+
+    .mode-bottom h3 {
+        font-size: clamp(40px, 10vw, 54px);
+    }
+
+    .mode-bottom p {
+        max-width: 265px;
+        font-size: 12px;
+    }
+
+    .mode-visual {
+        width: 235px;
+        height: 235px;
+        top: 120px;
+        right: -90px;
+        opacity: .45;
+    }
+
+    .track-one {
+        width: 225px;
+        height: 225px;
+    }
+
+    .track-two {
+        width: 175px;
+        height: 175px;
+    }
+
+    .track-three {
+        width: 125px;
+        height: 125px;
+    }
+
+    .visual-controller {
+        width: 92px;
+        height: 92px;
+        border-radius: 30px;
+    }
+
+        .visual-controller svg {
+            width: 55px;
+            height: 55px;
+        }
+
+    .mode-button {
+        min-height: 53px;
+        max-width: 100%;
+        padding: 0 17px;
+        font-size: 11px;
+    }
+
+    .devices-section {
+        margin-top: 43px;
+    }
+
+    .device-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .device-panel {
+        min-height: 325px;
+        padding: 23px;
+        border-radius: 28px;
+    }
+
+    .device-illustration {
+        opacity: .75;
+    }
+
+    .nexus-dock {
+        bottom: max(12px, env(safe-area-inset-bottom));
+        padding: 7px;
+        gap: 3px;
+        border-radius: 24px;
+    }
+
+    .dock-item {
+        min-width: 82px;
+        min-height: 58px;
+        padding: 7px 12px;
+        border-radius: 18px;
+    }
+
+    .nexus-dialog {
+        padding: 28px 23px;
+        border-radius: 27px;
+    }
+
+    .nexus-toast {
+        bottom: 106px;
+    }
+}
+
+@media (max-width: 370px) {
+    .dock-item {
+        min-width: 73px;
+        padding: 7px 8px;
+    }
+
+    .intro h1 {
+        font-size: 40px;
+    }
+
+    .mode-content {
+        padding: 22px;
+    }
+
+    .mode-bottom h3 {
+        font-size: 39px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* NEXUS – WARM FLOW DESIGN */
+
+.nexus-app {
+    background: radial-gradient(ellipse at 85% 12%, #704a7755, transparent 42%), radial-gradient(ellipse at 5% 45%, #267b8660, transparent 48%), radial-gradient(ellipse at 85% 82%, #d46d624d, transparent 48%), linear-gradient(145deg, #141522, #111b29 48%, #211823);
+}
+
+    .nexus-app::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        left: -30%;
+        width: 160%;
+        height: 100%;
+        pointer-events: none;
+        opacity: .5;
+        background: radial-gradient(ellipse at 20% 30%, #3bbbc433, transparent 32%), radial-gradient(ellipse at 75% 48%, #ff956a3d, transparent 35%), radial-gradient(ellipse at 45% 75%, #ad73f83a, transparent 35%);
+        filter: blur(65px);
+        animation: nexus-flow 18s ease-in-out infinite alternate;
+    }
+
+.ambient {
+    filter: blur(90px);
+    animation: nexus-float 13s ease-in-out infinite alternate;
+}
+
+.ambient-blue {
+    background: #7b6be46b;
+}
+
+.ambient-orange {
+    background: #ff956b73;
+}
+
+.ambient-cyan {
+    background: #41c7bb65;
+}
+
+.mode-panel {
+    background: radial-gradient(ellipse at 75% 25%, #7c7df46b, transparent 53%), radial-gradient(ellipse at 92% 90%, #ff9b716b, transparent 50%), radial-gradient(ellipse at 8% 90%, #287f9c55, transparent 55%), linear-gradient(120deg, #24364c, #232840 55%, #45303e);
+    border-color: #ffd6c14d;
+}
+
+    .mode-panel::before {
+        content: "";
+        position: absolute;
+        inset: -45%;
+        z-index: 0;
+        pointer-events: none;
+        background: conic-gradient( from 90deg, transparent 0deg, #69dfe025 70deg, transparent 130deg, #ffb18a2d 210deg, transparent 290deg, #9a8dff26 340deg, transparent 360deg );
+        filter: blur(55px);
+        animation: nexus-flow-spin 24s linear infinite;
+    }
+
+.playstation-panel {
+    background: radial-gradient(ellipse at 75% 30%, #7775e76b, transparent 60%), radial-gradient(ellipse at 10% 95%, #36b5c444, transparent 65%), linear-gradient(140deg, #26364d, #202d45);
+    border-color: #a9baff55;
+}
+
+.lighting-panel {
+    background: radial-gradient(ellipse at 75% 30%, #ffa26f70, transparent 58%), radial-gradient(ellipse at 15% 95%, #bd6da05a, transparent 65%), linear-gradient(140deg, #42303e, #342739);
+    border-color: #ffbfaa65;
+}
+
+.device-panel::before {
+    content: "";
+    position: absolute;
+    inset: -45%;
+    pointer-events: none;
+    background: conic-gradient( from 40deg, transparent, #ffffff0b, transparent, #ffffff0a, transparent );
+    animation: nexus-flow-spin 30s linear infinite;
+}
+
+.art-center,
+.visual-controller {
+    box-shadow: 0 0 70px #70baff66, 0 0 110px #ffad8940, inset 0 0 35px #ffffff22;
+}
+
+@keyframes nexus-flow {
+    from {
+        transform: translate(-4%, -2%) scale(1);
+    }
+
+    to {
+        transform: translate(5%, 4%) scale(1.15);
+    }
+}
+
+@keyframes nexus-float {
+    from {
+        transform: translate(-30px, 10px) scale(1);
+    }
+
+    to {
+        transform: translate(40px, -30px) scale(1.2);
+    }
+}
+
+@keyframes nexus-flow-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nexus-app::after,
+    .mode-panel::before,
+    .device-panel::before {
+        animation: none;
+    }
+}
+
+
+/* ==========================================
+   NEXUS – AURORA EXPERIENCE
+   ========================================== */
+
+/* 1. LEVANDE AURORA-BAKGRUND */
+
+.nexus-app {
+    background: radial-gradient(ellipse at 5% 18%, #238e9d65, transparent 45%), radial-gradient(ellipse at 95% 28%, #a65ac86b, transparent 48%), radial-gradient(ellipse at 85% 85%, #f48c665c, transparent 48%), linear-gradient(135deg, #101b2b, #201c35 55%, #30202c);
+}
+
+    .nexus-app::after {
+        content: "";
+        position: absolute;
+        inset: -15% -35%;
+        z-index: -1;
+        pointer-events: none;
+        opacity: .85;
+        background: radial-gradient(ellipse at 20% 25%, #5be5d35c, transparent 35%), radial-gradient(ellipse at 75% 35%, #c47bff65, transparent 38%), radial-gradient(ellipse at 65% 80%, #ff997b6b, transparent 40%), radial-gradient(ellipse at 25% 75%, #569eff50, transparent 38%);
+        filter: blur(85px);
+        animation: nexus-aurora-drift 16s ease-in-out infinite alternate;
+    }
+
+@keyframes nexus-aurora-drift {
+    0% {
+        transform: translate(-5%, -3%) rotate(-5deg) scale(1);
+    }
+
+    50% {
+        transform: translate(4%, 4%) rotate(4deg) scale(1.12);
+    }
+
+    100% {
+        transform: translate(-2%, 8%) rotate(-3deg) scale(1.2);
+    }
+}
+
+/* Böljande ljusband i bakgrunden */
+
+.nexus-texture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: repeating-radial-gradient( ellipse at 30% 50%, transparent 0, transparent 95px, #ffffff09 97px, transparent 100px );
+    mask-image: linear-gradient( to bottom, transparent, black 18%, black 85%, transparent );
+    animation: nexus-wave-motion 18s ease-in-out infinite alternate;
+}
+
+@keyframes nexus-wave-motion {
+    from {
+        transform: translateX(-4%) scale(1);
+    }
+
+    to {
+        transform: translateX(4%) scale(1.15);
+    }
+}
+
+/* 2. LIQUID GLASS – ALLA KORT */
+
+.mode-panel,
+.device-panel {
+    backdrop-filter: blur(28px) saturate(145%);
+    -webkit-backdrop-filter: blur(28px) saturate(145%);
+    box-shadow: 0 30px 100px #00000042, inset 0 1px #ffffff35, inset 0 -1px #ffffff12, 0 0 70px #b68cff18;
+}
+
+.mode-panel {
+    background: radial-gradient(ellipse at 15% 90%, #4bd6d055, transparent 55%), radial-gradient(ellipse at 78% 18%, #b185ff75, transparent 55%), radial-gradient(ellipse at 95% 95%, #ffa47780, transparent 50%), linear-gradient(120deg, #263f55, #30334f 55%, #654456);
+}
+
+    .mode-panel::before {
+        background: conic-gradient( from 0deg, transparent, #79e7f53d, transparent, #ffb88e4d, transparent, #b59aff4d, transparent );
+        opacity: .9;
+        animation: nexus-liquid-rotate 14s linear infinite;
+    }
+
+.device-panel::before {
+    opacity: .8;
+    background: conic-gradient( from 0deg, transparent, #ffffff24, transparent, #ffffff10, transparent );
+    animation: nexus-liquid-rotate 18s linear infinite;
+}
+
+@keyframes nexus-liquid-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Glans som följer muspekaren */
+
+.mode-panel::after,
+.device-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient( 450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #ffffff2b, transparent 65% );
+    transition: opacity .35s;
+}
+
+.mode-panel:hover::after,
+.device-panel:hover::after {
+    opacity: 1;
+}
+
+/* 3. NEXUS-KÄRNAN */
+
+.intro-art {
+    filter: drop-shadow(0 0 35px #7be6ed70) drop-shadow(0 0 60px #b783ff35);
+    animation: nexus-core-float 7s ease-in-out infinite;
+}
+
+.orbit-outer {
+    border-color: #b6e7ff7a;
+    animation: spin 32s linear infinite;
+}
+
+.orbit-mid {
+    border-color: #a5a1ff85;
+    box-shadow: 0 0 35px #9888ff35, inset 0 0 25px #79d9ff20;
+    animation: nexus-core-pulse 5s ease-in-out infinite;
+}
+
+.orbit-inner {
+    border-color: #8bf5e8aa;
+    box-shadow: 0 0 25px #6be6e87a, inset 0 0 25px #6be6e84a;
+}
+
+.art-center {
+    background: linear-gradient( 145deg, #6ddbdc75, #728dff65, #ffa78060 );
+    box-shadow: 0 0 45px #77eaff80, 0 0 90px #a88dff55, inset 0 0 35px #ffffff35;
+    animation: nexus-core-glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes nexus-core-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+@keyframes nexus-core-pulse {
+    0%, 100% {
+        opacity: .55;
+        transform: scale(.97);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+@keyframes nexus-core-glow {
+    from {
+        filter: brightness(1);
+    }
+
+    to {
+        filter: brightness(1.4);
+    }
+}
+
+/* 4. RGB FLOW – GOVEE */
+
+.lighting-panel {
+    background: radial-gradient(ellipse at 80% 25%, #ffb47b99, transparent 55%), radial-gradient(ellipse at 15% 80%, #d077d885, transparent 60%), linear-gradient(135deg, #49314c, #3e355b 55%, #64444d);
+    border-color: #ffcebb80;
+}
+
+.light-illustration {
+    width: 75%;
+    height: 240px;
+    right: -3%;
+    top: 35px;
+    overflow: visible;
+}
+
+.light-streak {
+    width: 250px;
+    height: 110px;
+    right: 15px;
+    top: 55px;
+    border-top: 6px solid transparent;
+    border-image: none;
+    background: none;
+    filter: drop-shadow(0 0 12px #ffae8b) drop-shadow(0 0 25px #d68aff);
+    border-radius: 50%;
+    border-top-color: #ffd4a7;
+    animation: nexus-rgb-sway 5s ease-in-out infinite alternate;
+}
+
+.light-blob-one {
+    width: 200px;
+    height: 135px;
+    background: #ffb76caa;
+    filter: blur(35px);
+}
+
+.light-blob-two {
+    width: 150px;
+    height: 130px;
+    background: #b478ffaa;
+    filter: blur(35px);
+}
+
+.light-blob-three {
+    width: 130px;
+    height: 130px;
+    background: #65e7e5aa;
+    filter: blur(35px);
+}
+
+@keyframes nexus-rgb-sway {
+    from {
+        transform: translate(-10px, 5px) rotate(-28deg) scale(.9);
+        filter: drop-shadow(0 0 12px #ffae8b) drop-shadow(0 0 25px #d68aff);
+    }
+
+    to {
+        transform: translate(15px, -10px) rotate(-12deg) scale(1.15);
+        filter: drop-shadow(0 0 20px #ffd19e) drop-shadow(0 0 35px #a48aff);
+    }
+}
+
+/* PS5 – BLÅ/LILA ENERGI */
+
+.playstation-panel {
+    background: radial-gradient(ellipse at 75% 30%, #8e8cff8c, transparent 55%), radial-gradient(ellipse at 15% 95%, #5bd6dc65, transparent 65%), linear-gradient(135deg, #293e59, #323c65);
+    border-color: #a8baff70;
+}
+
+.ps-glow {
+    background: #888dff88;
+    animation: nexus-ps-pulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes nexus-ps-pulse {
+    to {
+        transform: scale(1.3);
+        opacity: .65;
+    }
+}
+
+/* 5. GAMING MODE – AKTIVERINGSANIMATION */
+
+.mode-panel.nexus-activating {
+    animation: nexus-mode-activate 1.3s ease-out;
+}
+
+    .mode-panel.nexus-activating .visual-controller {
+        animation: nexus-controller-burst 1.3s ease-out;
+    }
+
+    .mode-panel.nexus-activating .visual-energy {
+        animation: nexus-energy-burst 1.3s ease-out;
+    }
+
+    .mode-panel.nexus-activating .mode-button {
+        animation: nexus-button-flash 1.3s ease-out;
+    }
+
+@keyframes nexus-mode-activate {
+    0% {
+        filter: brightness(1);
+    }
+
+    30% {
+        filter: brightness(1.65);
+        box-shadow: 0 0 120px #84dfff88;
+    }
+
+    100% {
+        filter: brightness(1);
+    }
+}
+
+@keyframes nexus-controller-burst {
+    0% {
+        transform: rotate(-12deg) scale(1);
+    }
+
+    35% {
+        transform: rotate(0deg) scale(1.2);
+        box-shadow: 0 0 100px #a5eeff;
+    }
+
+    100% {
+        transform: rotate(-12deg) scale(1);
+    }
+}
+
+@keyframes nexus-energy-burst {
+    0% {
+        transform: scale(.8);
+        opacity: .5;
+    }
+
+    40% {
+        transform: scale(1.7);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: .7;
+    }
+}
+
+@keyframes nexus-button-flash {
+    30% {
+        background: #e0faff;
+        box-shadow: 0 0 60px #8ce8ff;
+    }
+}
+
+/* MOBILANPASSNING */
+
+@media (max-width: 700px) {
+    .nexus-app::after {
+        opacity: .6;
+        filter: blur(100px);
+    }
+
+    .mode-panel,
+    .device-panel {
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+
+    .light-streak {
+        width: 170px;
+        right: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nexus-app::after,
+    .nexus-texture,
+    .intro-art,
+    .orbit-mid,
+    .art-center,
+    .light-streak,
+    .ps-glow,
+    .mode-panel::before,
+    .device-panel::before,
+    .mode-panel.nexus-activating,
+    .mode-panel.nexus-activating .visual-controller,
+    .mode-panel.nexus-activating .visual-energy,
+    .mode-panel.nexus-activating .mode-button {
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================
+   NEXUS – UNIFIED LIQUID GLASS
+   ========================================== */
+
+/* GEMENSAM GLASDESIGN */
+
+.mode-panel,
+.device-panel,
+.nexus-dock {
+    background: linear-gradient( 145deg, rgba(35, 47, 69, .92), rgba(25, 31, 53, .88) 55%, rgba(49, 37, 59, .9) );
+    border: 1px solid rgba(188, 213, 255, .28);
+    backdrop-filter: blur(35px) saturate(160%);
+    -webkit-backdrop-filter: blur(35px) saturate(160%);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .06);
+}
+
+/* GAMING MODE – BLÅ/LILA LJUS */
+
+.mode-panel {
+    background: radial-gradient( ellipse at 80% 35%, rgba(113, 132, 255, .28), transparent 55% ), radial-gradient( ellipse at 95% 95%, rgba(255, 149, 111, .22), transparent 50% ), linear-gradient( 145deg, rgba(32, 45, 68, .95), rgba(26, 32, 53, .92) );
+}
+
+/* PS5 – KALLARE GLAS */
+
+.playstation-panel {
+    background: radial-gradient( ellipse at 80% 30%, rgba(102, 151, 255, .25), transparent 55% ), linear-gradient( 145deg, rgba(29, 47, 70, .95), rgba(25, 33, 56, .92) );
+}
+
+/* GOVEE – VARMARE GLAS */
+
+.lighting-panel {
+    background: radial-gradient( ellipse at 80% 30%, rgba(255, 150, 110, .25), transparent 55% ), radial-gradient( ellipse at 20% 90%, rgba(187, 106, 204, .15), transparent 60% ), linear-gradient( 145deg, rgba(54, 39, 58, .95), rgba(35, 31, 51, .92) );
+}
+
+/* NAVBAR – SAMMA GLAS SOM KORTEN */
+
+.nexus-dock {
+    background: linear-gradient( 145deg, rgba(35, 47, 69, .95), rgba(28, 32, 53, .94) );
+    border-color: rgba(188, 213, 255, .3);
+    box-shadow: 0 18px 65px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .2), 0 0 35px rgba(122, 153, 255, .13);
+}
+
+/* MER DISTINKTA KANTER VID HOVER */
+
+.mode-panel:hover,
+.device-panel:hover {
+    border-color: rgba(184, 224, 255, .5);
+    box-shadow: 0 35px 95px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .3), 0 0 55px rgba(126, 160, 255, .16);
+}
+
+/* LÅT LJUSEFFEKTERNA LEVA KVAR */
+
+.mode-light-blue {
+    background: rgba(91, 151, 255, .38);
+}
+
+.mode-light-orange {
+    background: rgba(255, 153, 112, .3);
+}
+
+.ps-glow {
+    background: rgba(114, 142, 255, .55);
+}
+
+.light-blob-one {
+    background: rgba(255, 173, 109, .8);
+}
+
+.light-blob-two {
+    background: rgba(177, 115, 255, .8);
+}
+
+.light-blob-three {
+    background: rgba(98, 226, 222, .8);
+}
+
+/* NEXUS – COMPACT ANIMATED LOGO */
+
+.identity-core {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 14px #72dfff65);
+}
+
+.identity-core-ring {
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    border: 1px solid #94eaff80;
+    box-shadow: 0 0 18px #6fe4ff45;
+    animation: identity-ring-pulse 4s ease-in-out infinite;
+}
+
+    .identity-core-ring::before {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border: 1px dashed #9eafff65;
+        border-radius: 50%;
+        animation: spin 24s linear infinite;
+    }
+
+.identity-core-inner {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    transform: rotate(-12deg);
+    background: linear-gradient(145deg, #54c8df, #787bdb 65%, #f5a58e);
+    border: 1px solid #c2f6ffb0;
+    box-shadow: 0 0 22px #6bdfff75, inset 0 1px 12px #ffffff55;
+    color: white;
+    font: 800 27px 'Outfit', sans-serif;
+    text-shadow: 0 0 12px #ffffffb0;
+}
+
+@keyframes identity-ring-pulse {
+    0%, 100% {
+        opacity: .55;
+        transform: scale(.96);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@media (max-width: 700px) {
+    .identity-core {
+        width: 50px;
+        height: 50px;
+    }
+
+    .identity-core-inner {
+        width: 34px;
+        height: 34px;
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .identity-core-ring,
+    .identity-core-ring::before {
+        animation: none;
+    }
+}
+
+
+/* NEXUS LOGIN */
+
+.nexus-login {
+    width: min(560px, calc(100vw - 32px));
+}
+
+.nexus-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.nexus-login-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #91cfe7;
+}
+
+.nexus-login-field {
+    width: 100%;
+}
+
+.nexus-login-input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 17px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(150, 200, 255, 0.22);
+    background: rgba(10, 20, 38, 0.65);
+    color: #ffffff;
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .nexus-login-input::placeholder {
+        color: rgba(210, 225, 245, 0.45);
+    }
+
+    .nexus-login-input:focus {
+        border-color: #8bdcff;
+        box-shadow: 0 0 0 4px rgba(100, 190, 255, 0.12);
+    }
+
+.nexus-login-button {
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.nexus-login-error {
+    color: #ff9da8;
+    font-size: 14px;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .nexus-login-form {
+        margin-top: 22px;
+    }
+
+    .nexus-login-input {
+        padding: 15px 16px;
+    }
+}
+
+/* NEXUS – MOBILE LAYOUT */
+@media (max-width: 700px) {
+
+    /* Två enheter bredvid varandra */
+    .device-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .device-panel {
+        min-width: 0;
+        min-height: 245px;
+        padding: 15px 12px;
+        border-radius: 22px;
+    }
+
+    .device-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+    }
+
+        .device-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+    .connection-state {
+        padding: 5px 7px;
+        font-size: 9px;
+    }
+
+    .device-information h3 {
+        font-size: clamp(16px, 4vw, 21px);
+        line-height: 1.15;
+        letter-spacing: -0.5px;
+        overflow-wrap: anywhere;
+    }
+
+    .device-information p {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .device-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .device-illustration {
+        transform: scale(.65);
+        transform-origin: top right;
+        opacity: .55;
+    }
+
+    .device-open {
+        margin-top: 16px;
+        padding-top: 12px;
+        font-size: 11px;
+    }
+
+    /* Mindre tomrum överst */
+    .home-header {
+        height: 72px;
+    }
+
+    .intro {
+        min-height: 190px;
+        padding: 12px 0 25px;
+    }
+
+    .devices-section {
+        margin-top: 30px;
+    }
+
+    /* Mobilens nedre säkerhetsyta */
+    .nexus-main {
+        padding-bottom: calc(125px + env(safe-area-inset-bottom));
+    }
+
+    /* PS5-kontrollpanelen */
+    .nexus-dialog {
+        width: 100%;
+        max-height: 85dvh;
+        padding: 26px 20px;
+    }
+
+    .control-placeholder {
+        width: 100%;
+        color: var(--white);
+    }
+}
+
+@media (max-width: 370px) {
+    .device-grid {
+        gap: 8px;
+    }
+
+    .device-panel {
+        padding: 13px 10px;
+    }
+
+    .device-information h3 {
+        font-size: 16px;
+    }
+}
+
+/* PS5 CONTROL – AURORA DESIGN */
+
+.device-dialog:has(.ps5-control) {
+    overflow: hidden;
+    background: radial-gradient(ellipse at 75% 15%, #9583ff80, transparent 55%), radial-gradient(ellipse at 10% 85%, #56d5dd55, transparent 60%), linear-gradient(135deg, #243c58, #343252 65%, #49344c);
+    border: 1px solid #a9c9ff70;
+    box-shadow: 0 35px 110px #000a, 0 0 75px #8b86ff35, inset 0 1px #ffffff35;
+}
+
+.ps5-control {
+    position: relative;
+    isolation: isolate;
+    padding: 12px 0 4px;
+    text-align: center;
+}
+
+.ps5-control-glow {
+    position: absolute;
+    z-index: -1;
+    top: -80px;
+    left: 50%;
+    width: 260px;
+    height: 260px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #8f8cff60;
+    filter: blur(65px);
+    pointer-events: none;
+}
+
+.ps5-control-icon {
+    width: 100px;
+    height: 100px;
+    margin: 18px auto 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 32px;
+    background: linear-gradient(145deg, #6a8dff70, #62d4e455);
+    border: 1px solid #d2eaff88;
+    box-shadow: 0 0 50px #8b9bff65, inset 0 1px #ffffff55;
+}
+
+    .ps5-control-icon svg {
+        width: 58px;
+        height: 58px;
+        color: #e0f6ff;
+        filter: drop-shadow(0 0 12px #8edcff);
+    }
+
+.ps5-control h2 {
+    margin: 0 0 10px;
+    font-size: clamp(27px, 6vw, 36px);
+}
+
+.ps5-control p {
+    margin-bottom: 28px;
+}
+
+.ps5-start-button {
+    width: 100%;
+    justify-content: space-between;
+}
+
+/* PS5 ONLY – START ANIMATION */
+
+.ps5-control.ps5-activating .ps5-control-icon {
+    animation: ps5-start-burst 1.3s ease-out;
+}
+
+.ps5-control.ps5-activating .ps5-control-glow {
+    animation: ps5-glow-burst 1.3s ease-out;
+}
+
+@keyframes ps5-start-burst {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.18);
+        box-shadow: 0 0 95px #a4eaff;
+    }
+}
+
+@keyframes ps5-glow-burst {
+    0%, 100% {
+        opacity: .65;
+    }
+
+    35% {
+        opacity: 1;
+        filter: blur(35px);
+    }
+}
+
+@media (max-width: 700px) {
+    .ps5-control-icon {
+        width: 85px;
+        height: 85px;
+        border-radius: 27px;
+    }
+
+        .ps5-control-icon svg {
+            width: 49px;
+            height: 49px;
+        }
+}
+
+/* NEXUS – IPHONE SAFE AREA & MOBILE FINISH */
+
+html {
+    min-height: 100%;
+    background: #101b2b;
+}
+
+body {
+    min-height: 100dvh;
+    background: #101b2b;
+}
+
+.nexus-app {
+    min-height: 100dvh;
+}
+
+/* Innehållet börjar under Dynamic Island */
+.nexus-main {
+    padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Navigeringen ligger ovanför iPhones nederkant */
+.nexus-dock {
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+}
+
+/* Tillräckligt med utrymme för att scrolla förbi menyn */
+@media (max-width: 700px) {
+    .nexus-main {
+        padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nexus-overlay {
+        padding-top: max(20px, env(safe-area-inset-top, 0px));
+        padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .nexus-dialog {
+        max-height: 85dvh;
+    }
+}
+
+/* NEXUS – IPHONE LAYOUT FIX */
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    background: #101b2b;
+}
+
+.nexus-app {
+    min-height: 100dvh;
+}
+
+.nexus-main {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+}
+
+@media (max-width: 700px) {
+    .nexus-main {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+        padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nexus-dock {
+        bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* NEXUS – KOMPAKT STARTSIDA */
+
+@media (max-width: 700px) {
+
+    /* Mindre header */
+    .home-header {
+        height: 58px;
+    }
+
+    .nexus-identity {
+        gap: 8px;
+    }
+
+    .identity-core {
+        transform: scale(.75);
+        transform-origin: left center;
+    }
+
+    .identity-name {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    /* Dölj den stora introduktionen */
+    .intro {
+        display: none;
+    }
+
+    /* Gaming Mode direkt efter headern */
+    .modes-section {
+        margin-top: 12px;
+    }
+
+    .mode-panel,
+    .mode-content {
+        min-height: 300px;
+    }
+
+    .mode-content {
+        padding: 22px;
+    }
+
+    .mode-bottom h3 {
+        font-size: 38px;
+        letter-spacing: -1.5px;
+    }
+
+    .mode-bottom p {
+        margin-bottom: 17px;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .mode-visual {
+        top: 95px;
+        right: -105px;
+        transform: translateY(-50%) scale(.75);
+    }
+
+    /* Enheterna närmare Gaming Mode */
+    .devices-section {
+        margin-top: 25px;
+    }
+
+    .section-heading {
+        margin-bottom: 14px;
+    }
+}
+
+
+/* ==========================================
+   NEXUS – MOTION EXPERIENCE
+   ========================================== */
+
+/* GAMING MODE – LJUSBAND SOM SVEPer ÖVER */
+
+.mode-panel {
+    isolation: isolate;
+}
+
+    /* Extra ljusband utan att påverka befintlig aurora */
+    .mode-panel .mode-lines {
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+        .mode-panel .mode-lines::after {
+            content: "";
+            position: absolute;
+            top: -40%;
+            left: -70%;
+            width: 45%;
+            height: 180%;
+            transform: rotate(24deg) translateX(0);
+            background: linear-gradient( 90deg, transparent, #8deaff00 10%, #9aefff77 48%, #ffffffaa 50%, #c4aaff66 55%, transparent );
+            filter: blur(22px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+    .mode-panel.nexus-activating .mode-lines::after {
+        animation: nexus-light-sweep 1.3s ease-in-out both;
+    }
+
+@keyframes nexus-light-sweep {
+    0% {
+        transform: rotate(24deg) translateX(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: .85;
+    }
+
+    100% {
+        transform: rotate(24deg) translateX(550%);
+        opacity: 0;
+    }
+}
+
+/* GAMING MODE – KNAPPEN FÅR EN LITEN PUSH */
+
+.mode-panel.nexus-activating .mode-button {
+    animation: nexus-button-push 1.3s ease-out;
+}
+
+@keyframes nexus-button-push {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    20% {
+        transform: translateY(-3px) scale(1.035);
+    }
+
+    45% {
+        transform: translateY(0) scale(.985);
+    }
+}
+
+/* POPUP – BAKGRUND TONAS IN */
+
+.nexus-overlay {
+    animation: nexus-overlay-in .3s ease-out both;
+}
+
+@keyframes nexus-overlay-in {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0);
+        -webkit-backdrop-filter: blur(0);
+    }
+
+    to {
+        opacity: 1;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+}
+
+/* POPUP – SLIDE UP + MJUK ZOOM */
+
+.nexus-overlay .nexus-dialog {
+    animation: nexus-dialog-slide-in .5s cubic-bezier(.2, .85, .2, 1) both;
+    transform-origin: center bottom;
+}
+
+@keyframes nexus-dialog-slide-in {
+    0% {
+        opacity: 0;
+        transform: translateY(85px) scale(.91);
+        filter: blur(7px);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.015);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* INNEHÅLLET KOMMER IN EFTER RUTAN */
+
+.device-dialog .section-tag,
+.device-dialog .ps5-control,
+.device-dialog .light-preview,
+.device-dialog .control-title,
+.device-dialog .color-options {
+    animation: nexus-content-reveal .55s ease-out both;
+}
+
+@keyframes nexus-content-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* STÄNGKNAPPEN */
+
+.dialog-close {
+    transition: transform .25s ease, background .25s ease;
+}
+
+    .dialog-close:active {
+        transform: rotate(90deg) scale(.9);
+    }
+
+/* MOBIL – LITE KORTARE SLIDE */
+
+@media (max-width: 700px) {
+    @keyframes nexus-dialog-slide-in {
+        0% {
+            opacity: 0;
+            transform: translateY(65px) scale(.94);
+            filter: blur(5px);
+        }
+
+        65% {
+            opacity: 1;
+            transform: translateY(-5px) scale(1.01);
+            filter: blur(0);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+    }
+}
+
+/* RESPEKTERA REDUCERAD RÖRELSE */
+
+@media (prefers-reduced-motion: reduce) {
+    .mode-panel .mode-lines::after,
+    .mode-panel.nexus-activating .mode-button,
+    .nexus-overlay,
+    .nexus-overlay .nexus-dialog,
+    .device-dialog .section-tag,
+    .device-dialog .ps5-control,
+    .device-dialog .light-preview,
+    .device-dialog .control-title,
+    .device-dialog .color-options {
+        animation: none !important;
+    }
+}
+
+
+/* PS5 – FRILAGD KONSOLBILD */
+
+.ps-illustration {
+    overflow: visible;
+}
+
+.ps5-console-image {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    right: 12%;
+    width: 135px;
+    height: 170px;
+    object-fit: contain;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 12px 25px #0008) drop-shadow(0 0 25px #8b9bff70);
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    .ps5-console-image {
+        width: 85px;
+        height: 120px;
+        right: 5%;
+    }
+}
+
+
+/* ==========================================
+   NEXUS – FUTURISTIC BRAND & HEADINGS
+   ========================================== */
+
+/* LOGGA */
+
+.nexus-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+    .nexus-brand .identity-core {
+        position: relative;
+        flex-shrink: 0;
+        filter: drop-shadow(0 0 12px #71e5ff65);
+    }
+
+    .nexus-brand .identity-core-ring {
+        animation: nexus-brand-spin 14s linear infinite;
+    }
+
+    .nexus-brand .identity-core-inner {
+        background: linear-gradient( 135deg, #ffffff, #a8f2ff 45%, #bdaaff 80% );
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: 0 0 22px #8bcfff45;
+    }
+
+@keyframes nexus-brand-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* NEXUS TEXT */
+
+.nexus-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.nexus-brand .identity-name {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    line-height: 1;
+    background: linear-gradient( 100deg, #b9f8ff 0%, #83caff 35%, #b9a0ff 70%, #ffb5d1 100% );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px #8bcfff40);
+}
+
+.nexus-brand-subtitle {
+    color: #a8c7e4;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 2.1px;
+    opacity: .85;
+}
+
+/* RUBRIKER – MODES & ENHETER */
+
+.section-heading {
+    position: relative;
+    padding-bottom: 15px;
+}
+
+    .section-heading h2 {
+        position: relative;
+        display: inline-block;
+        font-family: 'Outfit', sans-serif;
+        font-weight: 900;
+        letter-spacing: -1.4px;
+        background: linear-gradient( 100deg, #ffffff 0%, #b6eaff 35%, #a6b8ff 65%, #e5b8ff 100% );
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 20px #8dbeff25);
+    }
+
+    .section-heading::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient( 90deg, #72e9e9a0, #9e9bff65, transparent 85% );
+    }
+
+    .section-heading::before {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 55px;
+        height: 5px;
+        border-radius: 20px;
+        background: linear-gradient(90deg, #72e9e9, #a49bff);
+        box-shadow: 0 0 20px #79e3ff75;
+    }
+
+    .section-heading h2 span {
+        color: #77e5df;
+        -webkit-text-fill-color: #77e5df;
+        filter: drop-shadow(0 0 10px #77e5df);
+    }
+
+.section-count {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #b3d8ff;
+}
+
+/* MOBIL */
+
+@media (max-width: 700px) {
+
+    .nexus-brand {
+        gap: 10px;
+    }
+
+        .nexus-brand .identity-core {
+            transform: scale(.85);
+            transform-origin: left center;
+        }
+
+        .nexus-brand .identity-name {
+            font-size: 20px;
+            letter-spacing: 3px;
+        }
+
+    .nexus-brand-subtitle {
+        font-size: 7px;
+        letter-spacing: 1.4px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+}
+
+/* MINDRE RÖRELSE */
+
+@media (prefers-reduced-motion: reduce) {
+    .nexus-brand .identity-core-ring {
+        animation: none;
+    }
+}
+
+
+/* NEXUS – NY DESIGN */
+
+/* Logga */
+.nexus-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nexus-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.nexus-brand .identity-name {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: .18em;
+    line-height: 1.1;
+    background: linear-gradient(105deg, #ffffff 0%, #9feeff 30%, #8daeff 65%, #dfb2ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 13px #72bfff75);
+}
+
+.nexus-brand-subtitle {
+    display: none !important;
+}
+
+.nexus-brand .identity-core {
+    filter: drop-shadow(0 0 15px #67dfff88);
+}
+
+.nexus-brand .identity-core-ring {
+    animation: nexus-logo-spin 15s linear infinite;
+}
+
+@keyframes nexus-logo-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Nya avdelare – ersätter Modes och Enheter */
+.nexus-section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 24px;
+    margin: 0 0 22px;
+}
+
+.nexus-divider-line {
+    height: 1px;
+    flex: 1;
+    max-width: 310px;
+    background: linear-gradient(90deg, transparent, #83c9ff68, #a88cff35);
+}
+
+    .nexus-divider-line:last-child {
+        transform: scaleX(-1);
+    }
+
+.nexus-divider-diamond {
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    border: 1px solid #9befff;
+    background: #7ddcff;
+    box-shadow: 0 0 13px #79dfff, 0 0 30px #9887ff75;
+}
+
+.nexus-devices-divider {
+    margin: 0 0 18px;
+}
+
+.devices-section {
+    margin-top: 28px !important;
+}
+
+/* PS5-kortet */
+.playstation-panel {
+    background: radial-gradient(ellipse at 80% 25%, #538cff45, transparent 65%), linear-gradient(145deg, #1b3052, #10162e 62%, #202747) !important;
+    border: 1px solid #a4ceff7c !important;
+    box-shadow: 0 24px 70px #0007, inset 0 1px #ffffff35, 0 0 40px #5e86ff22 !important;
+}
+
+    .playstation-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(125deg, #ffffff18, transparent 40%, #b6c3ff0b);
+    }
+
+.ps-illustration {
+    z-index: 1;
+    opacity: 1 !important;
+    overflow: visible;
+}
+
+    .ps-illustration .ps-wave {
+        opacity: .32;
+    }
+
+.ps5-console-image {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    z-index: 5 !important;
+    top: 51% !important;
+    right: 4% !important;
+    width: min(75%, 170px) !important;
+    height: 190px !important;
+    object-fit: contain !important;
+    transform: translateY(-50%) !important;
+    filter: drop-shadow(0 18px 18px #0009) drop-shadow(0 0 24px #84b9ff8a) !important;
+    animation: nexus-console-float 5s ease-in-out infinite;
+}
+
+@keyframes nexus-console-float {
+    0%, 100% {
+        transform: translateY(-50%) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-56%) rotate(1deg);
+    }
+}
+
+/* PS5-popup – helt ny design */
+.device-dialog:has(.ps5-control) {
+    width: min(100%, 510px) !important;
+    padding: 24px !important;
+    border-radius: 34px !important;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 25%, #526aff6b, transparent 55%), radial-gradient(ellipse at 0% 100%, #2ac2de38, transparent 60%), linear-gradient(145deg, #121d38, #1d2044 56%, #12172b) !important;
+    border: 1px solid #a5c7ff8c !important;
+    box-shadow: 0 30px 100px #000c, 0 0 75px #758aff4a, inset 0 1px #ffffff3b !important;
+}
+
+    .device-dialog:has(.ps5-control)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(125deg, #ffffff13, transparent 40%, #d1aaff09);
+    }
+
+    .device-dialog:has(.ps5-control) > .section-tag {
+        display: inline-flex;
+        font-size: 9px;
+        letter-spacing: .24em;
+        color: #b6e7ff;
+        opacity: .8;
+    }
+
+.ps5-control {
+    padding: 0 !important;
+    text-align: left !important;
+}
+
+.ps5-control-glow {
+    z-index: -1;
+    top: 0;
+    left: 50%;
+    width: 320px;
+    height: 270px;
+    background: #698aff85;
+    filter: blur(75px);
+}
+
+.ps5-hero {
+    position: relative;
+    height: 260px;
+    margin: 4px -12px 12px;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+    .ps5-hero::before {
+        content: "";
+        position: absolute;
+        width: 210px;
+        height: 210px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #8bcaff50, transparent 67%);
+        filter: blur(12px);
+    }
+
+.ps5-hero-orbit {
+    position: absolute;
+    width: 225px;
+    height: 225px;
+    border-radius: 50%;
+    border: 1px solid #a4caff44;
+    transform: rotate(-22deg) scaleY(.55);
+}
+
+.ps5-hero-orbit-one {
+    width: 280px;
+    height: 280px;
+    border-style: dashed;
+    opacity: .65;
+}
+
+.ps5-hero-orbit-two {
+    width: 200px;
+    height: 200px;
+    border-color: #92dfff77;
+}
+
+.ps5-hero-floor {
+    position: absolute;
+    bottom: 10px;
+    width: 180px;
+    height: 22px;
+    border-radius: 50%;
+    background: #86aeff85;
+    filter: blur(20px);
+}
+
+.ps5-hero-image {
+    position: relative;
+    z-index: 2;
+    width: 195px;
+    max-width: 80%;
+    height: 245px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 20px #000b) drop-shadow(0 0 26px #8eafff99);
+    animation: nexus-hero-float 5s ease-in-out infinite;
+}
+
+@keyframes nexus-hero-float {
+    0%, 100% {
+        transform: translateY(2px) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(1deg);
+    }
+}
+
+.ps5-control-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.ps5-mini-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #a9dfff;
+    font: 800 10px 'DM Sans', sans-serif;
+    letter-spacing: .23em;
+}
+
+.ps5-mini-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8cf5f3;
+    box-shadow: 0 0 15px #8cf5f3;
+}
+
+.ps5-control h2 {
+    margin: 10px 0 8px !important;
+    font: 850 clamp(31px, 7vw, 42px)/1.03 'Outfit', sans-serif !important;
+    letter-spacing: -.05em !important;
+}
+
+    .ps5-control h2 span {
+        background: linear-gradient(95deg, #81e6ff, #aaa7ff 55%, #ffbbd6);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+.ps5-control p {
+    margin: 0 0 22px !important;
+    font-size: 13px !important;
+}
+
+.ps5-start-button {
+    position: relative;
+    z-index: 2;
+    min-height: 62px !important;
+    width: 100%;
+    font-size: 14px !important;
+    border-radius: 20px !important;
+    background: linear-gradient(105deg, #a7f4ff, #8dbdff 50%, #c1a9ff) !important;
+    box-shadow: 0 12px 40px #7ca5ff75, inset 0 1px #fff9 !important;
+}
+
+.ps5-control.ps5-activating .ps5-hero-image {
+    animation: nexus-hero-activate 1.3s ease-out;
+}
+
+@keyframes nexus-hero-activate {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 22px #8eafff99);
+    }
+
+    45% {
+        transform: scale(1.13);
+        filter: drop-shadow(0 0 65px #a2eaff);
+    }
+}
+
+/* Mobil */
+@media (max-width: 700px) {
+    .home-header {
+        height: 64px !important;
+    }
+
+    .nexus-brand .identity-name {
+        font-size: 23px !important;
+        letter-spacing: .16em !important;
+    }
+
+    .nexus-brand .identity-core {
+        transform: scale(.85) !important;
+    }
+
+    .nexus-section-divider {
+        height: 16px;
+        margin: 0 0 12px;
+    }
+
+    .devices-section {
+        margin-top: 18px !important;
+    }
+
+    .device-grid {
+        gap: 12px;
+    }
+
+    .playstation-panel .ps5-console-image {
+        width: 108px !important;
+        height: 155px !important;
+        right: -3% !important;
+        top: 46% !important;
+    }
+
+    .device-dialog:has(.ps5-control) {
+        padding: 22px !important;
+        overflow-y: auto;
+    }
+
+    .ps5-hero {
+        height: 235px;
+        margin-top: 8px;
+    }
+
+    .ps5-hero-image {
+        height: 220px;
+        width: 180px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ps5-console-image,
+    .ps5-hero-image {
+        animation: none !important;
+    }
+}
+
+
+
+.nexus-app {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* iPhone – låt NEXUS-bakgrunden fortsätta bakom statusfältet */
+
+html,
+body,
+#app {
+    margin: 0;
+    min-height: 100%;
+}
+
+.nexus-app {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.nexus-main {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+}
+
+@media (max-width: 700px) {
+    .nexus-main {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    }
+}
+
+/* NEXUS – BAKGRUND VID IPHONE STATUSFÄLT */
+
+html,
+body,
+#app {
+    margin: 0;
+    min-height: 100%;
+    background: radial-gradient(ellipse at 5% 18%, #238e9d65, transparent 45%), radial-gradient(ellipse at 95% 28%, #a65ac86b, transparent 48%), radial-gradient(ellipse at 85% 85%, #f48c665c, transparent 48%), linear-gradient(135deg, #101b2b, #201c35 55%, #30202c);
+}
+
+.nexus-app {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* NEXUS – MODES OCH ENHETER */
+
+.nexus-section-title {
+    margin-bottom: 26px;
+}
+
+.nexus-title-number {
+    display: block;
+    margin-bottom: 10px;
+    color: #9adfe9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.6px;
+}
+
+.nexus-gradient-heading {
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(39px, 8vw, 56px);
+    font-weight: 900;
+    letter-spacing: -2.5px;
+    line-height: 1.1;
+    background: linear-gradient( 105deg, #ffffff 15%, #a3eaff 48%, #b8a0ff 75%, #ffb9a0 );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 12px 40px #87baff20;
+}
+
+    .nexus-gradient-heading span {
+        color: #8ceaff;
+        -webkit-text-fill-color: #8ceaff;
+    }
+
+.nexus-title-line {
+    height: 1px;
+    width: 100%;
+    margin-top: 18px;
+    background: linear-gradient( 90deg, #8ceaffaa, #b18cff66, transparent );
+}
+
+/* PS5 – NY KONTROLLPANEL */
+
+.ps5-new-control {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 14px 0 0;
+}
+
+.ps5-new-visual {
+    position: relative;
+    height: 215px;
+    display: grid;
+    place-items: center;
+    margin: 4px 0 14px;
+}
+
+.ps5-new-orbit {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ps5-new-orbit-outer {
+    width: 195px;
+    height: 195px;
+    border: 1px dashed #8ddcff65;
+    animation: nexus-orbit-spin 25s linear infinite;
+}
+
+.ps5-new-orbit-inner {
+    width: 155px;
+    height: 155px;
+    border: 1px solid #a49bff80;
+    box-shadow: 0 0 45px #669eff35;
+}
+
+.ps5-new-symbol {
+    width: 118px;
+    height: 118px;
+    display: grid;
+    place-items: center;
+    border-radius: 34px;
+    background: linear-gradient(145deg, #5189d866, #8d6bcb55);
+    border: 1px solid #b0dcff99;
+    box-shadow: 0 0 55px #669eff66, inset 0 0 30px #ffffff15;
+    transform: rotate(-9deg);
+}
+
+    .ps5-new-symbol span {
+        font-family: 'Outfit', sans-serif;
+        font-size: 51px;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: -6px;
+        color: #d9f5ff;
+        text-shadow: 0 0 25px #85caff;
+    }
+
+.ps5-new-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #90dfea;
+}
+
+.ps5-new-copy h2 {
+    margin: 0 !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: clamp(37px, 9vw, 49px) !important;
+    font-weight: 900 !important;
+    letter-spacing: -2px !important;
+    color: #f8f9ff;
+}
+
+    .ps5-new-copy h2 span {
+        background: linear-gradient(120deg, #85e5ff, #b29aff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+.ps5-new-copy p {
+    margin: 9px 0 26px !important;
+    color: #b6c9df;
+    font-size: 14px !important;
+}
+
+.ps5-new-button {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 62px;
+    border-radius: 20px;
+}
+
+/* TYDLIG SLIDE-IN NÄR KONTROLLEN ÖPPNAS */
+
+.nexus-overlay:has(.ps5-new-control) {
+    animation: nexus-overlay-appear .3s ease-out both;
+}
+
+.nexus-dialog:has(.ps5-new-control) {
+    animation: nexus-ps5-slide-in .65s cubic-bezier(.16, 1, .3, 1) both;
+    transform-origin: center bottom;
+}
+
+.ps5-new-visual {
+    animation: nexus-ps5-content-in .75s .15s both;
+}
+
+.ps5-new-copy {
+    animation: nexus-ps5-content-in .7s .28s both;
+}
+
+.ps5-new-button {
+    animation: nexus-ps5-content-in .7s .4s both;
+}
+
+@keyframes nexus-overlay-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes nexus-ps5-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(110px) scale(.88);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes nexus-ps5-content-in {
+    from {
+        opacity: 0;
+        transform: translateY(38px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes nexus-orbit-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 700px) {
+    .nexus-gradient-heading {
+        font-size: 43px;
+    }
+
+    .ps5-new-visual {
+        height: 185px;
+    }
+
+    .ps5-new-orbit-outer {
+        width: 170px;
+        height: 170px;
+    }
+
+    .ps5-new-orbit-inner {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nexus-overlay:has(.ps5-new-control),
+    .nexus-dialog:has(.ps5-new-control),
+    .ps5-new-visual,
+    .ps5-new-copy,
+    .ps5-new-button,
+    .ps5-new-orbit-outer {
+        animation: none;
+    }
+}
+
+/* Mindre tomrum när navbaren är borttagen */
+.nexus-main {
+    padding-bottom: calc(45px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ==========================================
+   NEXUS – PS5 FINAL DESIGN
+   ========================================== */
+
+/* PS5-KORTET PÅ STARTSIDAN */
+
+.playstation-panel {
+    background: radial-gradient( ellipse at 80% 25%, #8584f28c, transparent 55% ), radial-gradient( ellipse at 10% 95%, #42c5d45c, transparent 65% ), linear-gradient(140deg, #304769, #28375d 65%, #3c355c);
+    border: 1px solid #b2cfff75;
+    box-shadow: 0 25px 70px #00000035, inset 0 1px #ffffff45, 0 0 50px #8e9dff25;
+}
+
+    .playstation-panel .nexus-ps5-art {
+        position: absolute;
+        top: 32px;
+        right: -8px;
+        width: 65%;
+        height: 215px;
+        display: grid;
+        place-items: center;
+        opacity: 1;
+        overflow: visible;
+    }
+
+.nexus-ps5-light {
+    position: absolute;
+    width: 155px;
+    height: 170px;
+    border-radius: 45%;
+    background: #7eafff7a;
+    filter: blur(45px);
+    animation: nexus-console-glow 5s ease-in-out infinite alternate;
+}
+
+.nexus-ps5-console {
+    position: relative;
+    z-index: 1;
+    width: 145px;
+    height: 180px;
+    max-width: 100%;
+    filter: drop-shadow(0 0 12px #9edfff88) drop-shadow(0 12px 22px #182b6577);
+    animation: nexus-console-float 6s ease-in-out infinite;
+}
+
+.playstation-panel .device-information,
+.playstation-panel .device-open,
+.playstation-panel .device-header {
+    position: relative;
+    z-index: 3;
+}
+
+/* PS5-KONTROLLPANEL – MATCHAR GAMING MODE */
+
+.device-dialog:has(.ps5-new-control) {
+    background: radial-gradient( ellipse at 75% 15%, #9b85ff88, transparent 55% ), radial-gradient( ellipse at 8% 90%, #48d6d088, transparent 60% ), radial-gradient( ellipse at 95% 95%, #ffab8560, transparent 50% ), linear-gradient(140deg, #30475f, #343451 60%, #574153);
+    border: 1px solid #c0d9ff85;
+    box-shadow: 0 35px 100px #00000070, inset 0 1px #ffffff55, 0 0 65px #9a8dff30;
+    overflow: hidden;
+}
+
+    .device-dialog:has(.ps5-new-control)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient( 125deg, #ffffff16, transparent 45%, #ffc0a010 );
+    }
+
+    .device-dialog:has(.ps5-new-control) > * {
+        position: relative;
+        z-index: 1;
+    }
+
+.ps5-new-control {
+    overflow: visible;
+}
+
+.ps5-new-visual {
+    height: 205px;
+}
+
+.ps5-new-orbit-outer {
+    border-color: #b5eaff70;
+}
+
+.ps5-new-orbit-inner {
+    border-color: #b4adff99;
+    box-shadow: 0 0 50px #8eacff45, inset 0 0 35px #ffffff12;
+}
+
+.ps5-new-symbol {
+    background: linear-gradient( 145deg, #8dbaff80, #a28bff85, #f1b6d655 );
+    border: 1px solid #d4eeffcc;
+    box-shadow: 0 0 45px #86bfff88, 0 0 80px #b39bff55, inset 0 1px #ffffff77, inset 0 0 25px #ffffff20;
+}
+
+    .ps5-new-symbol span {
+        color: #f1faff;
+        text-shadow: 0 0 18px #a6eaff, 0 0 35px #8b9dff;
+    }
+
+.ps5-new-eyebrow {
+    color: #b3f0f5;
+}
+
+.ps5-new-copy h2 {
+    color: #ffffff;
+    text-shadow: 0 5px 25px #101b3855;
+}
+
+.ps5-new-copy p {
+    color: #e0e7f7;
+}
+
+.ps5-new-button {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient( 105deg, #b1f0ff, #90c0ff 55%, #c7b2ff );
+    border-color: #effbffcc;
+    box-shadow: 0 12px 40px #609cff55, inset 0 1px #ffffffaa;
+}
+
+/* ANIMATIONER */
+
+@keyframes nexus-console-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes nexus-console-glow {
+    from {
+        opacity: .6;
+        transform: scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+/* MOBIL */
+
+@media (max-width: 700px) {
+    .playstation-panel .nexus-ps5-art {
+        top: 30px;
+        right: -12px;
+        width: 64%;
+        height: 185px;
+        opacity: 1;
+    }
+
+    .nexus-ps5-console {
+        width: 125px;
+        height: 165px;
+    }
+
+    .ps5-new-visual {
+        height: 190px;
+    }
+
+    .device-dialog:has(.ps5-new-control) {
+        padding: 27px 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nexus-ps5-console,
+    .nexus-ps5-light {
+        animation: none;
+    }
+}
+
+/* NEXUS – FULLSKÄRM PÅ IPHONE */
+
+html,
+body,
+#app {
+    margin: 0;
+    min-height: 100%;
+    background: #101b2b;
+}
+
+.nexus-app {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.nexus-main {
+    padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* ==========================================
+   NEXUS – PS5 CARD + FULLSCREEN BACKGROUND
+   ========================================== */
+
+/* Samma bakgrund bakom hela appen */
+html,
+body,
+#app {
+    margin: 0;
+    min-height: 100%;
+    background: radial-gradient( ellipse at 5% 18%, #238e9d65, transparent 45% ), radial-gradient( ellipse at 95% 28%, #a65ac86b, transparent 48% ), radial-gradient( ellipse at 85% 85%, #f48c665c, transparent 48% ), linear-gradient( 135deg, #101b2b, #201c35 55%, #30202c );
+    background-attachment: fixed;
+}
+
+.nexus-app {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient( ellipse at 5% 18%, #238e9d65, transparent 45% ), radial-gradient( ellipse at 95% 28%, #a65ac86b, transparent 48% ), radial-gradient( ellipse at 85% 85%, #f48c665c, transparent 48% ), linear-gradient( 135deg, #101b2b, #201c35 55%, #30202c );
+}
+
+/* PS5-kort – ljusare glasdesign */
+.device-panel.playstation-panel {
+    background: radial-gradient( ellipse at 78% 22%, rgba(151, 143, 255, .46), transparent 65% ), radial-gradient( ellipse at 8% 88%, rgba(77, 210, 224, .32), transparent 68% ), radial-gradient( ellipse at 95% 100%, rgba(244, 157, 166, .22), transparent 55% ), linear-gradient( 145deg, #344d70, #3d4169 65%, #51445f ) !important;
+    border: 1px solid rgba(190, 215, 255, .5) !important;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, .22), inset 0 1px rgba(255, 255, 255, .28), 0 0 35px rgba(139, 158, 255, .14) !important;
+}
+
+/* Konsolsiluetten */
+.playstation-panel .nexus-ps5-art {
+    position: absolute;
+    top: 26px;
+    right: -10px;
+    width: 62%;
+    height: 205px;
+    display: grid;
+    place-items: center;
+    overflow: visible;
+    opacity: 1;
+    pointer-events: none;
+}
+
+.playstation-panel .nexus-ps5-console {
+    position: relative;
+    z-index: 2;
+    width: 145px;
+    height: 175px;
+    max-width: 100%;
+    filter: drop-shadow(0 0 12px rgba(126, 205, 255, .45)) drop-shadow(0 15px 22px rgba(15, 30, 75, .45));
+    animation: nexus-console-float 6s ease-in-out infinite;
+}
+
+.playstation-panel .nexus-ps5-light {
+    position: absolute;
+    width: 130px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(127, 181, 255, .42);
+    filter: blur(40px);
+    pointer-events: none;
+}
+
+/* Ta bort kvarvarande gamla planetillustrationer */
+.playstation-panel .ps-wave,
+.playstation-panel .ps-glow,
+.playstation-panel .ps5-console-image {
+    display: none !important;
+}
+
+/* Se till att kortets text ligger framför bilden */
+.playstation-panel .device-header,
+.playstation-panel .device-information,
+.playstation-panel .device-open {
+    position: relative;
+    z-index: 3;
+}
+
+@keyframes nexus-console-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@media (max-width: 700px) {
+    .playstation-panel .nexus-ps5-art {
+        top: 25px;
+        right: -8px;
+        width: 62%;
+        height: 175px;
+    }
+
+    .playstation-panel .nexus-ps5-console {
+        width: 120px;
+        height: 155px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .playstation-panel .nexus-ps5-console {
+        animation: none;
+    }
+}
+
+/* NEXUS – Förhindra pull-to-refresh */
+
+html,
+body {
+    overscroll-behavior-y: none;
+}
+
+#app,
+.nexus-app {
+    overscroll-behavior-y: none;
+}
+
+/* ==========================================
+   NEXUS – MOBILE LAYOUT
+   ========================================== */
+
+@media (max-width: 700px) {
+    html,
+    body,
+    #app {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        overflow-x: clip;
+        overflow-y: visible;
+        overscroll-behavior: none;
+    }
+
+    .mode-panel,
+    .playstation-panel,
+    .lighting-panel {
+        background: radial-gradient(ellipse at 15% 90%, #4bd6d055, transparent 55%), radial-gradient(ellipse at 78% 18%, #b185ff75, transparent 55%), radial-gradient(ellipse at 95% 95%, #ffa47780, transparent 50%), linear-gradient(120deg, #263f55, #30334f 55%, #654456);
+    }
+    /* Samma bakgrund över hela skärmen */
+    html,
+    body,
+    #app {
+        background: radial-gradient(ellipse at 5% 18%, #238e9d65, transparent 45%), radial-gradient(ellipse at 95% 28%, #a65ac86b, transparent 48%), radial-gradient(ellipse at 85% 85%, #f48c665c, transparent 48%), linear-gradient(135deg, #101b2b, #201c35 55%, #30202c);
+        background-attachment: scroll;
+    }
+
+    .nexus-app {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: clip;
+        background: radial-gradient(ellipse at 5% 18%, #238e9d65, transparent 45%), radial-gradient(ellipse at 95% 28%, #a65ac86b, transparent 48%), radial-gradient(ellipse at 85% 85%, #f48c665c, transparent 48%), linear-gradient(135deg, #101b2b, #201c35 55%, #30202c);
+    }
+
+    .nexus-main {
+        padding: calc(env(safe-area-inset-top, 0px) + 8px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 10px) max(16px, env(safe-area-inset-left, 0px));
+    }
+
+    .home {
+        width: 100%;
+    }
+
+    .home-header {
+        height: 58px;
+        min-height: 58px;
+        flex-shrink: 0;
+    }
+
+    .intro {
+        display: none !important;
+    }
+
+    .modes-section {
+        margin-top: 8px;
+    }
+
+    .devices-section {
+        margin-top: 14px;
+    }
+
+    .nexus-section-title {
+        flex-shrink: 0;
+        margin-bottom: 9px;
+    }
+
+    .nexus-gradient-heading {
+        font-size: 32px;
+        line-height: 1.05;
+    }
+
+    /* Gaming Mode */
+    .mode-panel {
+        height: auto;
+        min-height: 300px;
+        border-radius: 29px;
+    }
+
+    .mode-content {
+        height: auto;
+        min-height: 300px;
+        padding: 19px 21px;
+    }
+
+    .mode-bottom h3 {
+        font-size: clamp(34px, 9vw, 43px);
+    }
+
+    .mode-bottom p {
+        font-size: 11px;
+        line-height: 1.4;
+        margin-bottom: 13px;
+    }
+
+    .mode-button {
+        min-height: 46px;
+        overflow-wrap: anywhere;
+    }
+
+    /* PS5 och Govee */
+    .device-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .device-panel {
+        height: auto;
+        min-height: 245px;
+        padding: 14px;
+        border-radius: 27px;
+    }
+
+    .device-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+        .device-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+    .connection-state {
+        padding: 5px 7px;
+        font-size: 9px;
+    }
+
+    .device-label {
+        font-size: 9px;
+    }
+
+    .device-information h3 {
+        font-size: clamp(15px, 4.25vw, 21px);
+        line-height: 1.14;
+    }
+
+    .device-information p {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .device-open {
+        margin-top: 11px;
+        padding-top: 11px;
+        font-size: 11px;
+    }
+
+    .playstation-panel .nexus-ps5-art {
+        top: 25px;
+        right: -7px;
+        width: 61%;
+        height: 120px;
+    }
+
+    .playstation-panel .nexus-ps5-console {
+        width: 92px;
+        height: 120px;
+    }
+
+    /* Ta bort effektlagren som kan ge fyrkanter */
+    .mode-panel,
+    .device-panel {
+        overflow: hidden;
+        isolation: isolate;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        border: 1px solid rgba(255,255,255,.13);
+        box-shadow: 0 16px 38px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.09);
+    }
+
+        .mode-panel::before,
+        .device-panel::before,
+        .mode-panel::after,
+        .device-panel::after {
+            display: none;
+            content: none;
+        }
+
+    /* Undvik fyrkantiga blur-lager på iPhone */
+    .mode-light,
+    .device-shine {
+        display: none;
+    }
+
+    .nexus-app::after,
+    .ambient,
+    .nexus-texture {
+        animation: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .device-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   PS5-KONTROLL – BEHÅLL DESIGNEN
+   ========================================== */
+
+.ps5-console-symbol {
+    width: 175px !important;
+    height: 175px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+    .ps5-console-symbol .nexus-ps5-console {
+        width: 150px !important;
+        height: 165px !important;
+        max-width: none;
+    }
+
+.ps5-new-visual {
+    overflow: visible;
+}
+
+.device-dialog:has(.ps5-new-control) .dialog-close {
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    left: auto !important;
+    z-index: 20 !important;
+}
+
+.ps5-new-orbit {
+    display: none !important;
+}
+
+
+/* NEXUS – kompakta sektionsrubriker */
+
+.nexus-small-heading {
+    margin: 0 0 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: #e8f4ff;
+}
+
+/* Minska mellanrummen så rubrikerna får plats */
+
+.modes-section .nexus-section-divider {
+    margin-bottom: 12px;
+}
+
+.devices-section {
+    margin-top: 28px;
+}
+
+    .devices-section .nexus-section-divider {
+        margin-bottom: 12px;
+    }
+
+@media (max-width: 700px) {
+    .nexus-small-heading {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .devices-section {
+        margin-top: 25px;
+    }
+}
+
+
+.lighting-panel > .mode-button {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    margin-top: 18px;
+}
+
+/* Direct device controls and proportioned gaming artwork. */
+.nexus-mode-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.nexus-mode-card .mode-content {
+    min-width: 0;
+}
+
+.nexus-mode-card .mode-bottom {
+    max-width: 100%;
+}
+
+.gaming-scene {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    padding: 20px;
+    pointer-events: none;
+}
+
+.nexus-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 360px;
+    margin-inline: auto;
+    overflow: visible;
+    filter: drop-shadow(0 14px 22px #07102455);
+    animation: nexus-art-idle 7s ease-in-out infinite;
+}
+
+.strip-halo {
+    filter: blur(10px);
+    opacity: .55;
+}
+
+.nexus-device-card {
+    min-width: 0;
+}
+
+.nexus-device-card .device-header {
+    flex-wrap: wrap;
+}
+
+.nexus-device-card .connection-state {
+    max-width: 100%;
+}
+
+.nexus-device-art {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    height: 180px;
+    margin: 8px 0 12px;
+    pointer-events: none;
+}
+
+.nexus-device-art .nexus-artwork {
+    width: min(100%, 290px);
+    max-height: 100%;
+}
+
+.nexus-device-card .device-information {
+    min-width: 0;
+}
+
+.nexus-device-card > .nexus-device-button {
+    align-self: stretch;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    margin-top: 22px;
+    padding: 12px 14px;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.nexus-mode-card .mode-button {
+    max-width: 100%;
+    padding-block: 12px;
+    line-height: 1.4;
+}
+
+.nexus-mode-card .button-icon {
+    flex-shrink: 0;
+}
+
+.nexus-control-note,
+.nexus-mode-card .mode-bottom .nexus-control-note {
+    position: relative;
+    z-index: 2;
+    margin: 12px 0 0;
+    color: #b5c5dc;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.nexus-mode-card .mode-bottom .nexus-mode-state {
+    color: #bce6f4;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 18px;
+}
+
+.nexus-device-card .mode-button:disabled,
+.nexus-mode-card .mode-button:disabled {
+    cursor: not-allowed;
+    opacity: .58;
+    transform: none;
+    box-shadow: inset 0 1px #ffffff35;
+}
+
+.nexus-ps5-starting .nexus-device-art {
+    animation: nexus-mode-activate 1.3s ease-out;
+}
+
+@keyframes nexus-art-idle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@media (max-width: 700px) {
+    .nexus-mode-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gaming-scene {
+        grid-row: 1;
+        height: 155px;
+        padding: 8px 25px 0;
+    }
+
+    .gaming-scene .nexus-artwork {
+        height: 100%;
+        width: auto;
+        max-width: 100%;
+    }
+
+    .nexus-mode-card .mode-content {
+        grid-row: 2;
+        min-height: 0;
+        padding-top: 8px;
+    }
+
+    .nexus-mode-card .mode-topline {
+        display: none;
+    }
+
+    .nexus-device-art {
+        height: clamp(100px, 28vw, 160px);
+        margin: 10px 0 16px;
+    }
+}
+
+@media (min-width: 381px) and (max-width: 700px) {
+    .nexus-device-card > .nexus-control-note {
+        min-height: 6.4em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nexus-artwork,
+    .nexus-ps5-starting .nexus-device-art {
+        animation: none;
+    }
+}
+
+/* Confirmed activity retains existing card geometry and artwork. */
+.nexus-device-card.nexus-device-on,
+.nexus-mode-card.nexus-device-on {
+    border-color: rgba(112, 140, 255, .55);
+    box-shadow: 0 0 26px rgba(62, 106, 255, .18), inset 0 0 32px rgba(110, 67, 220, .09);
+}
+.nexus-device-on .nexus-artwork { filter: drop-shadow(0 0 12px rgba(97, 117, 255, .38)); }
+.nexus-cooldown {
+    position: relative;
+    z-index: 2;
+    color: #c5c5ff;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    margin: 10px 0 0;
+}
+.nexus-cooldown:empty { display: none; }

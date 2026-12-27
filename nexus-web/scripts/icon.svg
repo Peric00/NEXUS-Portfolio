@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- NEXUS app icon: aurora background + small isometric house with blue LED glow.
+       Rendered to PNG by scripts/make-icons.mjs. The house group is scaled down for the maskable variant. -->
+  <defs>
+    <radialGradient id="teal" cx="18%" cy="14%" r="62%"><stop offset="0" stop-color="#38e0a6" stop-opacity=".55"/><stop offset="1" stop-color="#38e0a6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="violet" cx="86%" cy="18%" r="60%"><stop offset="0" stop-color="#7c5cff" stop-opacity=".7"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue" cx="50%" cy="104%" r="70%"><stop offset="0" stop-color="#1e78ff" stop-opacity=".65"/><stop offset="1" stop-color="#1e78ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fa9ff" stop-opacity=".9"/><stop offset="1" stop-color="#3fa9ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c4880"/><stop offset="1" stop-color="#232b55"/></linearGradient>
+    <linearGradient id="wallR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a68a8"/><stop offset="1" stop-color="#3b4782"/></linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3263"/><stop offset="1" stop-color="#151a38"/></linearGradient>
+    <linearGradient id="led" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#3fa9ff"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <rect width="512" height="512" fill="#070a18"/>
+  <rect width="512" height="512" fill="url(#teal)"/>
+  <rect width="512" height="512" fill="url(#violet)"/>
+  <rect width="512" height="512" fill="url(#blue)"/>
+
+  <g id="house" transform="translate(256 262) scale(var(--s, 1)) translate(-256 -262)">
+    <!-- blue light pool under the house -->
+    <ellipse cx="256" cy="392" rx="190" ry="62" fill="url(#pool)" opacity=".75"/>
+
+    <!-- walls (isometric box) -->
+    <polygon points="126,318 256,393 256,273 126,198" fill="url(#wallL)"/>
+    <polygon points="256,393 386,318 386,198 256,273" fill="url(#wallR)"/>
+
+    <!-- roof: back plane, gable end, front plane -->
+    <polygon points="256,123 386,198 321,160 191,85" fill="#121733"/>
+    <polygon points="256,273 386,198 321,160" fill="url(#wallR)"/>
+    <polygon points="126,198 256,273 321,160 191,85" fill="url(#roof)"/>
+    <polyline points="191,85 321,160" stroke="#8ea0ff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- glowing window (LED) on the left wall -->
+    <polygon points="160,268 222,304 222,254 160,218" fill="#3fa9ff" filter="url(#glow)" opacity=".9"/>
+    <polygon points="160,268 222,304 222,254 160,218" fill="url(#led)"/>
+    <line x1="191" y1="236" x2="191" y2="286" stroke="#1b2a5e" stroke-width="5"/>
+    <!-- door on the right wall -->
+    <polygon points="296,370 330,350 330,286 296,306" fill="#141a38"/>
+    <polygon points="296,370 330,350 330,286 296,306" fill="none" stroke="#7c8cd8" stroke-opacity=".5" stroke-width="2"/>
+
+    <!-- LED strip along the base -->
+    <polyline points="126,318 256,393 386,318" stroke="#3fa9ff" stroke-width="14" fill="none" filter="url(#glow)" stroke-linejoin="round"/>
+    <polyline points="126,318 256,393 386,318" stroke="#cfeeff" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- front edge highlight -->
+    <line x1="256" y1="273" x2="256" y2="393" stroke="#9fb0ff" stroke-opacity=".35" stroke-width="2"/>
+  </g>
+</svg>

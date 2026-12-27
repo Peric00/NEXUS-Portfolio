@@ -1,0 +1,6 @@
+#pragma once
+// Interface only. No pairing data or protocol key material is distributed.
+#include <stdint.h>
+extern const uint8_t AUTH_NONCE_KEYS[];
+extern const uint8_t AUTH_SEED_KEYS[];
+extern const uint8_t hmacKey[16];

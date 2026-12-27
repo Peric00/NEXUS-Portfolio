@@ -1,0 +1,15 @@
+# Cloudflare Workers static assets: never cache the service-worker clean-up script,
+# so browsers always pick up the version that removes the old Blazor worker.
+/service-worker.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Vite names every file in /assets/ after its content hash, so a file there never changes:
+# browsers may keep it for a year without asking again. index.html (which names the current
+# files), manifest, icons and the service worker keep the default revalidation; /api/* is
+# handled by the Worker (run_worker_first) and is never affected by this file.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Self-hosted fonts: the file names carry the font version, so a file never changes.
+/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable

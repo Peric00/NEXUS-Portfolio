@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/backend/">
+    <File Path="nexus-api/src/index.ts" />
+  </Folder>
+  <Project Path="Nexus.App/Nexus.App.csproj" />
+</Solution>

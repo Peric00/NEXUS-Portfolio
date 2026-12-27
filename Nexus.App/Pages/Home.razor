@@ -1,0 +1,670 @@
+﻿@page "/"
+@using Nexus.App.Services
+@using Nexus.App.Components
+@inject NexusApiService NexusApi
+@implements IAsyncDisposable
+
+<PageTitle>NEXUS</PageTitle>
+
+<div class="home">
+
+    <header class="home-header">
+        <div class="nexus-identity nexus-brand">
+            <div class="identity-core" aria-hidden="true">
+                <div class="identity-core-ring"></div>
+                <div class="identity-core-inner">N</div>
+            </div>
+
+            <div class="nexus-brand-text">
+                <span class="identity-name">NEXUS</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="intro">
+        <div class="intro-copy">
+            <span class="section-tag">
+                <span class="tag-line"></span>
+                KONTROLLCENTER
+            </span>
+
+            <h1>
+                Allt samlat.<br />
+                <span>Allt under kontroll.</span>
+            </h1>
+        </div>
+    </section>
+
+    <section class="modes-section">
+        
+        <h2 class="nexus-small-heading">Modes</h2>
+
+
+        <div class="nexus-section-divider" aria-hidden="true">
+            <span class="nexus-divider-line"></span>
+            <span class="nexus-divider-diamond"></span>
+            <span class="nexus-divider-line"></span>
+        </div>
+
+        <article class="mode-panel nexus-mode-card @(devices.BothOn ? "nexus-device-on" : "") @(gamingAnimating ? "nexus-activating" : "")">
+
+            <div class="mode-light mode-light-blue"></div>
+            <div class="mode-light mode-light-orange"></div>
+            <div class="mode-lines" aria-hidden="true"></div>
+
+            <div class="mode-content">
+                <div class="mode-topline">
+                    <span class="mode-symbol">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.6"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6.5 8h11a4 4 0 0 1 3.8 3l1 5a2.5 2.5 0 0 1-4 2.5L15 16H9l-3.3 2.5a2.5 2.5 0 0 1-4-2.5l1-5a4 4 0 0 1 3.8-3z" />
+                            <path d="M7 11v4M5 13h4" />
+                            <circle cx="16" cy="11.5" r=".7" />
+                            <circle cx="18.5" cy="14" r=".7" />
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="mode-bottom">
+                    <span class="mode-eyebrow">DIN SPELMILJÖ</span>
+                    <h3>Gaming <em>Mode.</em></h3>
+
+                    <p>Din konsol och belysning. Ett samlat spelläge.</p>
+                    <p id="gaming-state" class="nexus-mode-state" role="status"
+                       title="@(!devices.AllKnown ? "Status saknas" : null)">@devices.GamingStatusText</p>
+
+                    <button class="mode-button"
+                            disabled="@(!isAuthenticated || ControlsBusy || !devices.AllKnown || (devices.BothOn ? !devices.StandbyAvailable : devices.ShouldStartPs5 && devices.CooldownSeconds > 0))"
+                            aria-describedby="gaming-state"
+                            @onclick="ActivateGamingMode">
+                        <span>@(gamingBusy ? "Vänta..." : devices.GamingButtonText)</span>
+                        <span class="button-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="2.2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </span>
+                    </button>
+                    <p class="nexus-cooldown" role="status">@(devices.CooldownSeconds > 0 ? devices.CooldownText : "")</p>
+                </div>
+            </div>
+
+            <div class="gaming-scene" aria-hidden="true">
+                <GamingArtwork />
+            </div>
+
+        </article>
+    </section>
+
+    <section class="devices-section" id="devices">
+        
+        <h2 class="nexus-small-heading">Enheter</h2>
+
+
+        <div class="nexus-section-divider nexus-devices-divider" aria-hidden="true">
+            <span class="nexus-divider-line"></span>
+            <span class="nexus-divider-diamond"></span>
+            <span class="nexus-divider-line"></span>
+        </div>
+
+        <div class="device-grid">
+
+            <article class="device-panel playstation-panel nexus-device-card @(devices.Ps5On == true ? "nexus-device-on" : "") @(ps5Animating ? "nexus-ps5-starting" : "")">
+
+                <div class="device-shine"></div>
+
+                <div class="device-header">
+                    <div class="device-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6.5 8h11a4 4 0 0 1 3.8 3l1 5a2.5 2.5 0 0 1-4 2.5L15 16H9l-3.3 2.5a2.5 2.5 0 0 1-4-2.5l1-5a4 4 0 0 1 3.8-3z" />
+                            <path d="M7 11v4M5 13h4" />
+                            <circle cx="16" cy="11.5" r=".7" />
+                            <circle cx="18.5" cy="14" r=".7" />
+                        </svg>
+                    </div>
+                    <span id="ps5-state" class="connection-state" role="status">@DeviceControlState.StatusText(devices.Ps5On)</span>
+                </div>
+
+                <div class="nexus-device-art" aria-hidden="true">
+                    <GamingArtwork Kind="console" />
+                </div>
+
+                <div class="device-information">
+                    <span class="device-label">SPELKONSOL</span>
+                    <h3>PlayStation 5</h3>
+                    <p>@(devices.Ps5On == true ? "Din konsol är på." : "Din nästa spelsession börjar här.")</p>
+                </div>
+
+                <button class="mode-button nexus-device-button"
+                        disabled="@(!isAuthenticated || ControlsBusy || devices.Ps5On is null || (devices.Ps5On == true ? !devices.StandbyAvailable : devices.CooldownSeconds > 0))"
+                        aria-describedby="ps5-state"
+                        @onclick="RunPs5Action">
+                    <span>@(ps5Busy ? "Vänta..." : devices.Ps5ButtonText)</span>
+                </button>
+                <p class="nexus-cooldown" role="status">@(devices.CooldownSeconds > 0 ? devices.CooldownText : "")</p>
+
+            </article>
+
+            <article class="device-panel lighting-panel nexus-device-card @(devices.GoveeOn == true ? "nexus-device-on" : "")">
+
+                <div class="device-shine"></div>
+
+                <div class="device-header">
+                    <div class="device-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18h6M10 21h4" />
+                            <path d="M8 14c-1.2-1-2-2.7-2-4.5a6 6 0 1 1 12 0c0 1.8-.8 3.5-2 4.5-.8.7-1 1.3-1 2H9c0-.7-.2-1.3-1-2z" />
+                        </svg>
+                    </div>
+
+                    <span id="govee-state" class="connection-state" role="status"
+                          title="@(devices.GoveeOn is null ? "Status saknas" : null)"
+                          aria-label="@(devices.GoveeOn is null ? "Status saknas" : GoveeStatusText)">
+                        @GoveeStatusText
+                    </span>
+                </div>
+
+                <div class="nexus-device-art" aria-hidden="true">
+                    <GamingArtwork Kind="lighting" />
+                </div>
+
+                <div class="device-information">
+                    <span class="device-label">BELYSNING</span>
+                    <h3>Govee Strip Light 2</h3>
+                    <p>Belysningen till din spelmiljö.</p>
+                </div>
+
+                
+                <button class="mode-button nexus-device-button"
+                        disabled="@(!isAuthenticated || ControlsBusy)"
+                        aria-describedby="govee-state"
+                        @onclick="ToggleGovee">
+                    <span>@(goveeBusy ? "Vänta..." : devices.GoveeButtonText)</span>
+                </button>
+
+
+            </article>
+
+        </div>
+    </section>
+
+</div>
+
+@if (!isAuthenticated)
+{
+    <div class="nexus-overlay">
+        <section class="nexus-dialog device-dialog nexus-login"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-label="Logga in på NEXUS">
+
+            <span class="section-tag">SÄKER ÅTKOMST</span>
+
+            <h2>Välkommen till NEXUS</h2>
+            <p>Ange ditt lösenord för att låsa upp kontrollcentret.</p>
+
+            <form class="nexus-login-form"
+                  @onsubmit="Login"
+                  @onsubmit:preventDefault="true">
+
+                <label for="nexus-password"
+                       class="nexus-login-label">
+                    LÖSENORD
+                </label>
+
+                <div class="nexus-login-field">
+                    <input id="nexus-password"
+                           type="password"
+                           placeholder="Ange ditt lösenord"
+                           autocomplete="current-password"
+                           class="nexus-login-input"
+                           @bind="loginPassword" />
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(loginError))
+                {
+                    <p class="nexus-login-error" role="alert">
+                        @loginError
+                    </p>
+                }
+
+                <button type="submit"
+                        class="mode-button nexus-login-button"
+                        disabled="@isLoggingIn">
+                    @(isLoggingIn ? "Loggar in..." : "Lås upp NEXUS")
+                </button>
+
+            </form>
+        </section>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <div class="nexus-toast" role="status">
+        <span class="toast-dot"></span>
+        <span>@message</span>
+        <button @onclick="DismissMessage"
+                aria-label="Stäng">
+            ×
+        </button>
+    </div>
+}
+
+@code {
+    private bool isAuthenticated;
+    private bool isLoggingIn;
+    private string loginPassword = "";
+    private string? loginError;
+
+    private string? message;
+
+    private readonly DeviceControlState devices = new();
+    private readonly CancellationTokenSource lifetime = new();
+    private bool disposed;
+    private bool goveeBusy;
+    private bool ps5Busy;
+    private bool gamingBusy;
+    private bool goveeRefreshing;
+    private bool ps5Refreshing;
+    private bool ControlsBusy => goveeBusy || ps5Busy || gamingBusy;
+    private CancellationTokenSource? goveePollingCancellation;
+    private Task? goveePollingTask;
+    private string GoveeStatusText => devices.GoveeOn is null ? "—" : DeviceControlState.StatusText(devices.GoveeOn);
+
+    private bool gamingAnimating = false;
+    private bool ps5Animating = false;
+
+    private int gamingAnimationVersion = 0;
+    private int ps5AnimationVersion = 0;
+    private int messageVersion = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            isAuthenticated = await NexusApi.IsAuthenticatedAsync();
+
+            if (isAuthenticated)
+            {
+                await RefreshDeviceStatus();
+                StartGoveePolling();
+            }
+        }
+        catch (HttpRequestException)
+        {
+            loginError = "Kunde inte kontrollera inloggningen.";
+        }
+    }
+
+    private async Task Login()
+    {
+        if (isLoggingIn || string.IsNullOrWhiteSpace(loginPassword))
+            return;
+
+        isLoggingIn = true;
+        loginError = null;
+
+        try
+        {
+            isAuthenticated = await NexusApi.LoginAsync(loginPassword);
+
+            if (!isAuthenticated)
+            {
+                loginError = "Fel lösenord.";
+            }
+            else
+            {
+                await RefreshDeviceStatus();
+                StartGoveePolling();
+            }
+        }
+        catch (HttpRequestException)
+        {
+            loginError = "Kunde inte ansluta till NEXUS.";
+        }
+        finally
+        {
+            loginPassword = "";
+            isLoggingIn = false;
+        }
+    }
+
+    private void StartGoveePolling()
+    {
+        if (goveePollingCancellation != null)
+            return;
+
+        goveePollingCancellation = new CancellationTokenSource();
+        goveePollingTask = PollGoveeStatusAsync(
+            goveePollingCancellation.Token);
+    }
+
+    private async Task PollGoveeStatusAsync(CancellationToken token)
+    {
+        try
+        {
+            using var timer = new PeriodicTimer(
+                TimeSpan.FromSeconds(1));
+            long lastPoll = Environment.TickCount64;
+
+            while (await timer.WaitForNextTickAsync(token))
+            {
+                if (Environment.TickCount64 - lastPoll >= 5000)
+                {
+                    lastPoll = Environment.TickCount64;
+                    await RefreshDeviceStatus();
+                }
+                if (!disposed) await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Avslutas när sidan stängs.
+        }
+    }
+
+    private Task RefreshDeviceStatus() => Task.WhenAll(RefreshPs5Status(), RefreshGoveeStatus());
+
+    private async Task RefreshPs5Status()
+    {
+        if (!isAuthenticated || ps5Refreshing || disposed) return;
+        ps5Refreshing = true;
+        try
+        {
+            var status = await NexusApi.GetPs5StatusAsync(lifetime.Token);
+            devices.UpdatePs5(status.On, status.UpdatedAt);
+            ps5ReportAt = status.UpdatedAt ?? 0;
+            devices.UpdateCooldown(status.CooldownRemainingMs);
+            devices.StandbyAvailable = status.StandbyAvailable;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException
+            or NotSupportedException or OperationCanceledException)
+        {
+            devices.UpdatePs5(null, null);
+            devices.StandbyAvailable = false;
+        }
+        finally
+        {
+            ps5Refreshing = false;
+            if (!disposed) await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task RefreshGoveeStatus()
+    {
+        if (!isAuthenticated || goveeRefreshing || disposed) return;
+        goveeRefreshing = true;
+        try
+        {
+            var status = await NexusApi.GetGoveeStatusAsync(lifetime.Token);
+            devices.UpdateGovee(status.On, status.UpdatedAt);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException
+            or NotSupportedException or OperationCanceledException)
+        {
+            devices.UpdateGovee(null, null);
+        }
+        finally
+        {
+            goveeRefreshing = false;
+            if (!disposed) await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task<bool> WaitForGovee(bool target, long previousReport, long submittedAt)
+    {
+        if (disposed) return false;
+        var token = lifetime.Token;
+        // Only new, fresh telemetry confirms power. HTTP success and ACK are not power reports.
+        for (int attempt = 0; attempt < 12; attempt++)
+        {
+            await Task.Delay(1000, token);
+            await RefreshGoveeStatus();
+            if (devices.ConfirmsGovee(target, previousReport, submittedAt)) return true;
+        }
+        return false;
+    }
+
+    private async Task ToggleGovee()
+    {
+        if (!isAuthenticated || ControlsBusy) return;
+        bool refreshOnly = devices.GoveeOn is null;
+        goveeBusy = true;
+        try
+        {
+            await RefreshGoveeStatus();
+            long previousReport = devices.GoveeUpdatedAt ?? 0;
+            long submittedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            if (refreshOnly || devices.GoveeOn is null)
+            {
+                // Unknown never chooses ON/OFF. Ask the existing firmware to measure.
+                if (!await NexusApi.RequestGoveeStatusAsync())
+                {
+                    await ShowMessageAsync("Kan inte läsa lampornas status.");
+                    return;
+                }
+                for (int attempt = 0; attempt < 12; attempt++)
+                {
+                    await Task.Delay(1000, lifetime.Token);
+                    await RefreshGoveeStatus();
+                    if (devices.GoveeOn is bool on && devices.ConfirmsGovee(on, previousReport, submittedAt)) return;
+                }
+                await ShowMessageAsync("Kan inte läsa lampornas status.");
+                return;
+            }
+            bool target = devices.GoveeOn == false;
+            bool accepted = target ? await NexusApi.TurnOnGoveeAsync() : await NexusApi.TurnOffGoveeAsync();
+            if (!accepted)
+            {
+                await ShowMessageAsync("Kunde inte skicka Govee-kommandot.");
+                return;
+            }
+            bool confirmed = await WaitForGovee(target, previousReport, submittedAt);
+            await ShowMessageAsync(confirmed
+                ? target ? "Lamporna är tända." : "Lamporna är släckta."
+                : "Kunde inte bekräfta ändringen.");
+        }
+        catch (HttpRequestException)
+        {
+            await ShowMessageAsync("Kunde inte nå belysningen.");
+        }
+        catch (OperationCanceledException) when (disposed) { }
+        catch (OperationCanceledException)
+        {
+            await ShowMessageAsync("Förfrågan tog för lång tid.");
+        }
+        finally { goveeBusy = false; }
+    }
+
+    private async Task RunPs5Action()
+    {
+        if (!isAuthenticated || ControlsBusy) return;
+        ps5Busy = true;
+        try
+        {
+            await RefreshPs5Status();
+            if (devices.Ps5On is null || (devices.Ps5On == false && devices.CooldownSeconds > 0)) return;
+            if (devices.Ps5On == true)
+            {
+                if (!devices.StandbyAvailable) return;
+                long submitted = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                bool accepted = await NexusApi.RestPs5Async();
+                bool confirmed = accepted && await WaitForDevices(false, submitted, false);
+                await ShowMessageAsync(confirmed ? "PS5 är i viloläge." : "Viloläge kunde inte bekräftas.");
+            }
+            else await StartPlayStation();
+            await RefreshPs5Status();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException)
+        {
+            if (!disposed) await ShowMessageAsync("PS5-åtgärden kunde inte bekräftas.");
+        }
+        finally { ps5Busy = false; }
+    }
+
+    private async Task AnimateGamingMode()
+    {
+        int version = ++gamingAnimationVersion;
+
+        gamingAnimating = false;
+        await InvokeAsync(StateHasChanged);
+        await Task.Delay(20);
+
+        gamingAnimating = true;
+        await InvokeAsync(StateHasChanged);
+
+        await Task.Delay(1300);
+
+        if (version == gamingAnimationVersion)
+        {
+            gamingAnimating = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task AnimatePs5()
+    {
+        int version = ++ps5AnimationVersion;
+
+        ps5Animating = false;
+        await InvokeAsync(StateHasChanged);
+        await Task.Delay(20);
+
+        ps5Animating = true;
+        await InvokeAsync(StateHasChanged);
+
+        await Task.Delay(1300);
+
+        if (version == ps5AnimationVersion)
+        {
+            ps5Animating = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private long ps5ReportAt;
+    private async Task<bool> WaitForDevices(bool target, long submittedAt, bool includeLights)
+    {
+        for (int attempt = 0; attempt < 25; attempt++)
+        {
+            await Task.Delay(1000, lifetime.Token);
+            await RefreshDeviceStatus();
+            if (devices.Ps5On == target && ps5ReportAt >= submittedAt &&
+                (!includeLights || (devices.GoveeOn == target && devices.GoveeUpdatedAt >= submittedAt))) return true;
+        }
+        return false;
+    }
+
+    private async Task ActivateGamingMode()
+    {
+        if (!isAuthenticated || ControlsBusy) return;
+        gamingBusy = true;
+        try
+        {
+            await RefreshDeviceStatus();
+            if (!devices.AllKnown) { await ShowMessageAsync("Enheterna är inte redo."); return; }
+            bool deactivate = devices.BothOn;
+            if (deactivate && !devices.StandbyAvailable) return;
+            if (!deactivate && devices.ShouldStartPs5 && devices.CooldownSeconds > 0) return;
+            _ = AnimateGamingMode();
+            long submitted = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            bool ps5Accepted = true, lightsAccepted = true;
+            if (deactivate)
+            {
+                try { ps5Accepted = await NexusApi.RestPs5Async(); }
+                catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException) { ps5Accepted = false; }
+                lightsAccepted = await NexusApi.TurnOffGoveeAsync();
+            }
+            else if (devices.ShouldStartPs5)
+            {
+                // START_PS5 already turns on Govee: no duplicate lighting command.
+                ps5Accepted = await NexusApi.StartPs5Async();
+            }
+            else if (devices.ShouldTurnOnGovee)
+                lightsAccepted = await NexusApi.TurnOnGoveeAsync();
+            bool confirmed = ps5Accepted && lightsAccepted && await WaitForDevices(!deactivate, submitted, true);
+            await ShowMessageAsync(confirmed
+                ? deactivate ? "Gaming Mode är avstängt." : "Gaming Mode är aktivt."
+                : "Kunde inte bekräfta ändringen.");
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException)
+        {
+            if (!disposed) await ShowMessageAsync("Kunde inte bekräfta ändringen.");
+        }
+        finally { gamingBusy = false; }
+    }
+
+    private void DismissMessage()
+    {
+        ++messageVersion;
+        message = null;
+    }
+
+    private async Task ShowMessageAsync(string text)
+    {
+        if (disposed) return;
+        int version = ++messageVersion;
+        message = text;
+        if (!disposed) await InvokeAsync(StateHasChanged);
+
+        await Task.Delay(3000, lifetime.Token);
+
+        if (!disposed && version == messageVersion)
+        {
+            message = null;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task StartPlayStation()
+    {
+        _ = AnimatePs5();
+
+        try
+        {
+            bool success = await NexusApi.StartPs5Async();
+
+            await ShowMessageAsync(success
+                ? "Kommando skickat!"
+                : "Kunde inte skicka kommandot.");
+
+            if (success)
+            {
+                await Task.Delay(1500);
+                await RefreshGoveeStatus();
+            }
+        }
+        catch (HttpRequestException)
+        {
+            await ShowMessageAsync(
+                "Kan inte ansluta till NEXUS API.");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        disposed = true;
+        await lifetime.CancelAsync();
+        if (goveePollingCancellation != null)
+        {
+            await goveePollingCancellation.CancelAsync();
+
+            if (goveePollingTask != null)
+            {
+                await goveePollingTask;
+            }
+
+            goveePollingCancellation.Dispose();
+        }
+        lifetime.Dispose();
+    }
+}

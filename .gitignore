@@ -1,0 +1,65 @@
+# Visual Studio / .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Node.js / Cloudflare
+**/node_modules/
+**/.wrangler/
+**/dist/
+
+# Hemliga nycklar
+**/.dev.vars*
+**/.env*
+!**/.dev.vars.example
+!**/.env.example
+
+# Övrigt
+.DS_Store
+
+# Firmware: nycklar och hemligheter
+firmware/**/*Keys.h
+firmware/**/*secret*
+firmware/**/*credential*
+firmware/**/*.pem
+firmware/**/*.key
+
+# Local portfolio workspace, credentials and diagnostic data
+/.portfolio-work/
+**/__pycache__/
+*.pyc
+*.log
+*.bak
+*.backup
+*.old
+*.pcap*
+*.cap
+*.har
+*.etl
+*.pem
+*.pfx
+*.key
+*.kdbx
+*.sqlite*
+*.zip
+*.7z
+*.tar*
+**/secrets.*
+**/credentials.*
+**/nexus-password.cjs
+**/Ps5RemotePlayKeys.h
+**/.wrangler/
+**/.env.*
+!**/.env.example
+*.bundle
+*.pcapng.gz
+*.dmp
+*.dump
+*.bkp
+*.p12
+*.jks
+*.keystore
+*.secrets.json
+*.local.json

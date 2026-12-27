@@ -1,0 +1,9 @@
+# Local development only. Replace every blank before using live API routes.
+# Independent random values for each token and signing secret.
+SESSION_SECRET=
+ESP32_TOKEN=
+WIDGET_STATUS_TOKEN=
+WIDGET_CONTROL_TOKEN=
+# Random salt in hex and 64-byte scrypt output in hex (N=16384, r=8, p=1).
+PASSWORD_SALT=
+PASSWORD_HASH=

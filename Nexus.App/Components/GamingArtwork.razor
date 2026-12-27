@@ -1,0 +1,54 @@
+@* Decorative only: visual light never represents measured device power. *@
+<svg class="nexus-artwork" viewBox="0 0 320 200" fill="none" aria-hidden="true" focusable="false">
+    @if (Kind == "console")
+    {
+        <defs>
+            <linearGradient id="console-shell" x1="112" y1="24" x2="205" y2="184" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f0f6ff" /><stop offset="1" stop-color="#8da8d4" />
+            </linearGradient>
+        </defs>
+        <ellipse cx="160" cy="178" rx="92" ry="12" fill="#72b8ff" opacity=".13" />
+        <ellipse cx="160" cy="112" rx="120" ry="66" stroke="#a8baff" stroke-opacity=".2" />
+        <path d="M128 26 L180 20 L196 174 L132 180 Z" fill="#101b32" stroke="#72b8ff" stroke-opacity=".6" />
+        <path d="M115 18 Q140 29 147 44 L143 179 Q124 169 109 175 Q122 101 115 18 Z" fill="url(#console-shell)" />
+        <path d="M182 20 Q199 13 210 18 Q195 96 215 175 Q195 168 178 178 L174 42 Z" fill="url(#console-shell)" />
+        <path d="M151 44 L149 165 M177 43 L181 164" stroke="#70e5df" stroke-width="2" />
+        <path d="M158 153 H169" stroke="#a2afc3" stroke-width="2" stroke-linecap="round" />
+        <path d="M120 181 H205" stroke="#526a95" stroke-width="6" stroke-linecap="round" />
+    }
+    else if (Kind == "lighting")
+    {
+        <ellipse cx="160" cy="108" rx="108" ry="55" fill="#3160b5" opacity=".1" />
+        <path class="strip-halo" d="M64 136 C20 92 103 42 195 57 C284 70 291 129 220 146 C165 160 105 136 127 111 C145 91 190 99 184 117" stroke="#527bff" stroke-width="22" stroke-linecap="round" />
+        <path d="M64 136 C20 92 103 42 195 57 C284 70 291 129 220 146 C165 160 105 136 127 111 C145 91 190 99 184 117" stroke="#304d91" stroke-width="12" stroke-linecap="round" />
+        <path d="M64 136 C20 92 103 42 195 57 C284 70 291 129 220 146 C165 160 105 136 127 111 C145 91 190 99 184 117" stroke="#92bfff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" />
+        <path d="M64 136 L64 161 H91" stroke="#8496b5" stroke-width="3" stroke-linejoin="round" />
+        <rect x="90" y="153" width="30" height="16" rx="5" fill="#233452" stroke="#a5bde0" stroke-opacity=".5" />
+    }
+    else
+    {
+        <defs>
+            <linearGradient id="gaming-screen" x1="65" y1="25" x2="255" y2="150" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#30476f" /><stop offset=".6" stop-color="#292742" /><stop offset="1" stop-color="#694a65" />
+            </linearGradient>
+        </defs>
+        <circle cx="160" cy="98" r="88" stroke="#a8baff" stroke-opacity=".2" />
+        <circle cx="160" cy="98" r="74" stroke="#70e5df" stroke-opacity=".13" stroke-dasharray="3 9" />
+        <rect x="61" y="25" width="198" height="119" rx="13" fill="#14213a" stroke="#9bbcf1" stroke-opacity=".6" />
+        <rect x="68" y="32" width="184" height="103" rx="8" fill="url(#gaming-screen)" />
+        <path d="M70 116 L126 64 L160 97 L202 51 L250 89" stroke="#72b8ff" stroke-opacity=".5" stroke-width="2" />
+        <path d="M70 125 L118 95 L155 119 L210 77 L250 102" stroke="#70e5df" stroke-opacity=".3" />
+        <path d="M147 145 V161 M173 145 V161 M133 164 H187" stroke="#7896bc" stroke-width="5" stroke-linecap="round" />
+        <ellipse cx="160" cy="184" rx="97" ry="9" fill="#72b8ff" opacity=".12" />
+        <path d="M113 124 C101 124 95 134 91 148 L84 171 C81 184 93 190 103 182 L124 166 H196 L217 182 C227 190 239 184 236 171 L229 148 C225 134 219 124 207 124 Z" fill="#cad8ef" stroke="#edf6ff" stroke-opacity=".65" stroke-width="2" />
+        <path d="M113 137 V155 M104 146 H122" stroke="#253a5c" stroke-width="5" stroke-linecap="round" />
+        <rect x="140" y="132" width="40" height="17" rx="5" fill="#90a9cc" />
+        <circle cx="141" cy="159" r="8" fill="#253a5c" /><circle cx="179" cy="159" r="8" fill="#253a5c" />
+        <circle cx="208" cy="138" r="3" fill="#7069b5" /><circle cx="217" cy="147" r="3" fill="#458c9b" />
+        <circle cx="199" cy="147" r="3" fill="#5d8ac2" /><circle cx="208" cy="156" r="3" fill="#b77e98" />
+    }
+</svg>
+
+@code {
+    [Parameter] public string Kind { get; set; } = "gaming";
+}

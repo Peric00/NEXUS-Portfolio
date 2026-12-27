@@ -1,0 +1,4 @@
+# Cloudflare Workers static assets: the 3D app moved from /3d/ to /.
+/3d    /  301
+/3d/   /  301
+/3d/*  /  301
