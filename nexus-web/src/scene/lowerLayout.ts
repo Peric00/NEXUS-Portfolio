@@ -15,7 +15,7 @@ export const LOWER_LAYOUT: (LayoutItem | HouseSize)[] = [
   { namn: "Bord", ny: true, x: 2, z: 6 },
   { namn: "Stol", ny: true, x: 2, z: 5.3 },
   { namn: "Stol", ny: true, x: 2, z: 6.7, vridning: 180 },
-  { namn: "Vägg med dörr", ny: true, x: 8, z: 5, langd: 4 },
+  { namn: "Vägg med dörr", ny: true, x: 8.6, z: 5, langd: 2.8 },
   { namn: "Vägg", ny: true, x: 10, z: 6.5, langd: 3, vridning: 90 },
   { namn: "Köksbänk", ny: true, x: 4.5, z: 7.5 },
   { namn: "Diskho", ny: true, x: 3.6, z: 7.5 },
@@ -24,6 +24,5 @@ export const LOWER_LAYOUT: (LayoutItem | HouseSize)[] = [
   { namn: "Tvättmaskin", ny: true, x: 11, z: 6.6 },
   { namn: "Fönster", ny: true, x: 0, z: 1.8 },
   { namn: "Fönster", ny: true, x: 12, z: 3 },
-  { namn: "Hylla", ny: true, x: 0.5, z: 6, vridning: 90 },
-  { namn: "Trappa", ny: true, x: 5.7, z: 5 }
+  { namn: "Hylla", ny: true, x: 0.5, z: 6, vridning: 90 }
 ];

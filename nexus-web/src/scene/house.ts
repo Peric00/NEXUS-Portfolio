@@ -332,15 +332,22 @@ export async function createHouse(host: HTMLElement, labelLayer: HTMLElement, ha
   const GZ = D;
   floor("guest", 0, 0, G, GZ);
 
-  floor("allrum", G, 0, 5, D); floor("allrum", 5, 0, 6.5, 3); floor("allrum", 6.5, 0, R, D);
-
+  // One flight, with level landings clear of the cabinet and front wall.
+  const rises = 20, rise = -LY / rises, run = 0.24;
+  const split = 7; // upper slab depth in risers
+  const SX1 = 5.12, SX2 = 6.28, SZ1 = 1.9, SB = -split * rise;
+  // The final steps on the lower floor can pass under the front landing.
+  const SZ2 = SZ1 + (rises - 2) * run;
+  floor("allrum", G, 0, SX1, D);
+  floor("allrum", SX1, 0, SX2, SZ1);
+  floor("allrum", SX1, SZ2, SX2, D);
+  floor("allrum", SX2, 0, R, D);
   floor("mitt", R, 0, W, D);
-  // plinth/joists around the stairwell
-  const SX1 = 5, SX2 = 6.5, SZ1 = 3, SZ2 = D, SB = -1.2;
-  box(-0.3, -0.3, SX1, D + 0.3, SB, 1.1, mat.plinth, false);
-  box(SX2, -0.3, W + 0.3, D + 0.3, SB, 1.1, mat.plinth, false);
-  box(SX1, -0.3, SX2, SZ1, SB, 1.1, mat.plinth, false);
-  box(SX1, SZ2, SX2, D + 0.3, SB, 1.1, mat.plinth, false);
+
+  box(-0.3, -0.3, SX1, D + 0.3, SB, -0.1 - SB, mat.plinth, false);
+  box(SX2, -0.3, W + 0.3, D + 0.3, SB, -0.1 - SB, mat.plinth, false);
+  box(SX1, -0.3, SX2, SZ1, SB, -0.1 - SB, mat.plinth, false);
+  box(SX1, SZ2, SX2, D + 0.3, SB, -0.1 - SB, mat.plinth, false);
   edgeLight(W, D);
   await breathe();
 
@@ -415,14 +422,34 @@ export async function createHouse(host: HTMLElement, labelLayer: HTMLElement, ha
   rbox(5.52, 0.09, 6.98, 0.78, 0.42, 0.05, M(0x9c7f58, { map: tx.grain, roughness: .5 }), 0.015);
   box(5.55, 0.74, 6.95, 0.76, 0.36, 0.015, mat.dark, false);
   box(6.15, 0.75, 6.35, 0.78, 0.3, 0.04, mat.chrome);
-  const STEPS = 10, run = (SZ2 - SZ1) / STEPS;
-  for (let i = 0; i < STEPS; i++) {
-    const z = SZ1 + i * run, top = -0.1 * (i + 1);
-    box(SX1, z, SX2, z + run, SB, top - SB, mat.step);
-    box(SX1, z, SX2, z + 0.03, top - 0.01, 0.012, mat.white, false);
+  // Each cutaway shows only its part of the same staircase.
+  function stairs(floorY: number) {
+    const upper = floorY === 0;
+    const base = upper ? SB - 0.06 : 0;
+    for (let i = upper ? 1 : split + 1; i <= (upper ? split : rises - 1); i++) {
+      const top = -i * rise - floorY;
+      const z = SZ1 + (i - 1) * run;
+      box(SX1, z, SX2, z + run, base, top - base - 0.045, mat.wood);
+      rbox(SX1, z, SX2, z + run + 0.018, top - 0.045, 0.045, mat.step, 0.009);
+    }
   }
-  rbox(6.57, SZ1, 6.63, SZ2, 0.88, 0.05, mat.wood, 0.02);
-  for (let z = SZ1 + 0.05; z <= SZ2; z += 0.35) box(6.585, z, 6.615, z + 0.03, 0, 0.88, mat.white);
+  stairs(0);
+  // Close the cutaway in shadow when the lower storey is hidden.
+  box(SX1, SZ1 + split * run, SX2, SZ2, SB - 0.06, 0.04, mat.dark, false);
+  // Guard three sides of the opening. Leave the top landing unobstructed.
+  const left = SX1 - 0.05, right = SX2 + 0.05, end = SZ2 + 0.02;
+  for (const x of [left, right]) {
+    rbox(x - 0.035, SZ1, x + 0.035, end + 0.035, 0.87, 0.065, mat.wood, 0.015);
+    for (let i = 0; i <= 16; i++) {
+      const z = SZ1 + (end - SZ1) * i / 16;
+      box(x - 0.018, z - 0.018, x + 0.018, z + 0.018, 0, 0.87, mat.dark);
+    }
+  }
+  rbox(left - 0.035, end - 0.035, right + 0.035, end + 0.035, 0.87, 0.065, mat.wood, 0.015);
+  for (let i = 1; i < 5; i++) {
+    const x = left + (right - left) * i / 5;
+    box(x - 0.018, end - 0.018, x + 0.018, end + 0.018, 0, 0.87, mat.dark);
+  }
   rbox(6.9, 5.0, 10.0, 5.6, 0, 0.45, mat.sofa, 0.06); rbox(6.9, 5.35, 10.0, 5.6, 0.45, 0.4, mat.sofa, 0.06);
   rbox(6.9, 4.2, 7.5, 5.0, 0, 0.45, mat.sofa, 0.06); rbox(9.4, 4.2, 10.0, 5.0, 0, 0.45, mat.sofa, 0.06);
   rbox(7.55, 4.25, 9.35, 5.32, 0.45, 0.1, mat.sofa, 0.05);                    // seat cushion
@@ -826,7 +853,7 @@ export async function createHouse(host: HTMLElement, labelLayer: HTMLElement, ha
     screen: M(0x05060a, { roughness: .1, metalness: .2 })
   };
   const glassMat = new THREE.MeshStandardMaterial({ color: 0x9fd0ff, transparent: true, opacity: .22, roughness: .05, depthWrite: false });
-  const stairGlass = new THREE.MeshStandardMaterial({ color: 0xc9ab7e, map: tx.grain, transparent: true, opacity: .5, roughness: .6, depthWrite: false });
+
   function cutGroup(build: () => void, at?: { x: number; z: number; rot: number }) {
     const g = new THREE.Group(), prev = parent; parent.add(g); parent = g;
     if (at) { g.position.set(at.x, 0, at.z); g.rotation.y = at.rot; }
@@ -911,18 +938,6 @@ export async function createHouse(host: HTMLElement, labelLayer: HTMLElement, ha
       for (let i = 0; i < 12; i++) { const x = 0.12 + i * 0.15; rbox(x, 0.03, x + 0.03, 0.37, 0.8, 0.7, mat.clothes[i % mat.clothes.length], 0.012); }
       for (let i = 0; i < 3; i++) { const x = 0.15 + i * 0.6; rbox(x, 0.05, x + 0.4, 0.35, 1.82, 0.1 + (i % 2) * 0.05, mat.clothes[(i + 3) % mat.clothes.length], 0.02); }
     },
-    // Half-transparent stairs (foot at the front, rising backwards) so the door below stays visible.
-    "Trappa": () => {
-      const n = 12, run = 4.25 / n;
-      for (let i = 0; i < n; i++) {
-        const top = (i + 1) * 0.3; if (top > WH + 0.05) break;
-        const zz = 4.25 - (i + 1) * run;
-        const st = new THREE.Mesh(rounded(1.13, 0.06, run, 0.01), stairGlass);
-        st.position.set(0.565, top - 0.03, zz + run / 2); parent.add(st);
-        const nose = new THREE.Mesh(new THREE.BoxGeometry(1.13, 0.012, 0.03), mat.white);
-        nose.position.set(0.565, top - 0.004, zz + run - 0.015); parent.add(nose);
-      }
-    },
     "Kyl/frys": () => { rbox(0, 0, 0.7, 0.65, 0, 1.9, mat.white, 0.02); box(0, -0.01, 0.7, 0.01, 1.1, 0.012, mat.dark, false); box(0.6, -0.04, 0.63, -0.01, 1.2, 0.4, mat.chrome, false); },
     "Tvättkorg": () => rbox(0, 0, 0.4, 0.4, 0, 0.5, LM.wicker, 0.05),
     "Tvättmaskin": washer,
@@ -995,6 +1010,7 @@ export async function createHouse(host: HTMLElement, labelLayer: HTMLElement, ha
     lowerGroup.add(g);
   }
 
+    stairs(LY);
     await finishFloor("down", LW, LD);
   }
 
